@@ -31,3 +31,17 @@ keywords:
   - calibration
 abstract: >-
   Trajectory-based traffic analysis: continuous surrogate safety indicators for road-user encounters (TTC, Time Advantage, T2 and Time Gap for arbitrary approach angles, computed exactly on a time-time conflict polygon), traffic flow measurement, car-following, lane-change and gap-acceptance models, calibration, optimisation and energy. Formerly pyssms.
+preferred-citation:
+  type: article
+  title: "pyssms: one Python package for two-dimensional time-to-collision indicators and car-following surrogate safety measures"
+  authors:
+    - family-names: Naseralavi
+      given-names: Seyed Saber
+      orcid: "https://orcid.org/0000-0002-5392-910X"
+    - family-names: Mazaheri
+      given-names: Akram
+  journal: SoftwareX
+  volume: 36
+  start: 103288
+  year: 2026
+  doi: 10.1016/j.softx.2026.103288

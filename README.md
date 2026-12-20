@@ -8,6 +8,7 @@
   <img src="https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-0B6E99" alt="Python 3.10 to 3.13">
   <img src="https://img.shields.io/badge/platform-Linux%20%7C%20Windows%20%7C%20macOS-0B6E99" alt="platforms">
   <a href="LICENSE.txt"><img src="https://img.shields.io/badge/license-BSD--3--Clause-2E7D32" alt="BSD-3-Clause"></a>
+  <a href="https://doi.org/10.1016/j.softx.2026.103288"><img src="https://img.shields.io/badge/SoftwareX-10.1016%2Fj.softx.2026.103288-E9711C" alt="SoftwareX article"></a>
   <a href="https://doi.org/10.5281/zenodo.24050397"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24050397.svg" alt="DOI"></a>
 </p>
 
@@ -144,9 +145,15 @@ machine are aggregates; the few that ship with the package carry the terms of th
 
 ## Citing
 
-If trajflow helps your work, please cite it ([CITATION.cff](CITATION.cff)). Version 0.1.0, the surrogate-safety
-release, is archived as [10.5281/zenodo.24050397](https://doi.org/10.5281/zenodo.24050397); each release gets its own
-archive. The accompanying SoftwareX article on the safety core is in [paper_softwarex/](paper_softwarex/).
+If trajflow helps your work, please cite the article on its safety core and, for the version you used, the software
+archive ([CITATION.cff](CITATION.cff)):
+
+> Naseralavi, S. S., & Mazaheri, A. (2026). pyssms: one Python package for two-dimensional time-to-collision
+> indicators and car-following surrogate safety measures. *SoftwareX*, 36, 103288.
+> [doi:10.1016/j.softx.2026.103288](https://doi.org/10.1016/j.softx.2026.103288)
+
+Version 0.1.0 is archived as [10.5281/zenodo.24050397](https://doi.org/10.5281/zenodo.24050397); every release gets
+its own archive.
 
 ## Contributing
 

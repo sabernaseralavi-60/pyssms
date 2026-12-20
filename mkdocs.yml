@@ -1,6 +1,6 @@
 site_name: trajflow
 site_description: Trajectory-based traffic analysis in Python - surrogate safety indicators, traffic flow, car-following, lane-change and gap-acceptance models, calibration, optimisation and energy.
-repo_url: https://github.com/sabernaseralavi-60/pyssms
+repo_url: https://github.com/sabernaseralavi-60/trajflow
 theme:
   name: material
 nav:

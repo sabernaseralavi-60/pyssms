@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sabernaseralavi-60/pyssms/main/docs/figures/readme/banner.svg" alt="trajflow: from vehicle trajectories to traffic science, in Python" width="100%">
+  <img src="https://raw.githubusercontent.com/sabernaseralavi-60/trajflow/main/docs/figures/readme/banner.svg" alt="trajflow: from vehicle trajectories to traffic science, in Python" width="100%">
 </p>
 
 <p align="center">
   <a href="https://pypi.org/project/trajflow/"><img src="https://img.shields.io/pypi/v/trajflow?color=0B6E99&label=PyPI" alt="PyPI"></a>
-  <a href="https://github.com/sabernaseralavi-60/pyssms/actions/workflows/ci.yml"><img src="https://github.com/sabernaseralavi-60/pyssms/actions/workflows/ci.yml/badge.svg" alt="tests"></a>
+  <a href="https://github.com/sabernaseralavi-60/trajflow/actions/workflows/ci.yml"><img src="https://github.com/sabernaseralavi-60/trajflow/actions/workflows/ci.yml/badge.svg" alt="tests"></a>
   <img src="https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-0B6E99" alt="Python 3.10 to 3.13">
   <img src="https://img.shields.io/badge/platform-Linux%20%7C%20Windows%20%7C%20macOS-0B6E99" alt="platforms">
   <a href="LICENSE.txt"><img src="https://img.shields.io/badge/license-BSD--3--Clause-2E7D32" alt="BSD-3-Clause"></a>
@@ -28,7 +28,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sabernaseralavi-60/pyssms/main/docs/figures/readme/gallery.png" alt="Six results computed by trajflow: stop-and-go waves on a ring road, a fitted fundamental diagram, the string-unstable densities of IDM, a time-time conflict polygon, a critical gap by maximum likelihood and the energy of an electric car" width="100%">
+  <img src="https://raw.githubusercontent.com/sabernaseralavi-60/trajflow/main/docs/figures/readme/gallery.png" alt="Six results computed by trajflow: stop-and-go waves on a ring road, a fitted fundamental diagram, the string-unstable densities of IDM, a time-time conflict polygon, a critical gap by maximum likelihood and the energy of an electric car" width="100%">
   <br><sub>Every panel is computed by trajflow on simulated or synthetic data: <code>python tools/readme_figures.py</code>.</sub>
 </p>
 

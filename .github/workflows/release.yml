@@ -2,7 +2,7 @@ name: release
 # Publishes trajflow and the compatibility package pyssms to PyPI with Trusted Publishing (OIDC):
 # no token or password is stored anywhere. One-time setup on pypi.org (account > Publishing):
 #   trajflow: "Add a new pending publisher": project trajflow | owner sabernaseralavi-60 |
-#             repository <this repository> | workflow release.yml | environment pypi
+#             repository trajflow | workflow release.yml | environment pypi
 #   pyssms:   project pyssms > Manage > Publishing: the same four values
 # Trigger: publishing a GitHub release, or running the workflow by hand (workflow_dispatch).
 # A published version number can never be reused: bump the version before every release.

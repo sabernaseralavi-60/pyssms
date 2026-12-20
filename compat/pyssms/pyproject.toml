@@ -20,7 +20,7 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/sabernaseralavi-60/pyssms"
+Homepage = "https://github.com/sabernaseralavi-60/trajflow"
 
 [tool.hatch.build.targets.wheel]
 packages = ["pyssms"]

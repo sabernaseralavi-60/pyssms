@@ -24,9 +24,9 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/sabernaseralavi-60/pyssms"
-Issues = "https://github.com/sabernaseralavi-60/pyssms/issues"
-Changelog = "https://github.com/sabernaseralavi-60/pyssms/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/sabernaseralavi-60/trajflow"
+Issues = "https://github.com/sabernaseralavi-60/trajflow/issues"
+Changelog = "https://github.com/sabernaseralavi-60/trajflow/blob/main/CHANGELOG.md"
 
 # [project.scripts]
 # trajflow = "trajflow.cli:main"

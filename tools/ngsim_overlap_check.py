@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
-from pyssms import io, preprocessing, process
+from trajflow import io, preprocessing, process
 
 rows = []
 totals: dict[str, list[int]] = {"smoothed": [0, 0], "raw": [0, 0]}

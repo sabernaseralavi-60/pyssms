@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from pyssms import indicators_rect
+from trajflow import indicators_rect
 
 
 def test_readme_example():

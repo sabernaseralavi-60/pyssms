@@ -1,5 +1,5 @@
-import pyssms
+import trajflow
 
 
 def test_version():
-    assert pyssms.__version__
+    assert trajflow.__version__

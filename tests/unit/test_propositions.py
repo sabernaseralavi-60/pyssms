@@ -2,9 +2,9 @@
 
 import numpy as np
 
-from pyssms import indicators
-from pyssms.disturbance import DisturbanceSet, disturbance_set, form_probability
-from pyssms.reference import random_encounters
+from trajflow import indicators
+from trajflow.disturbance import DisturbanceSet, disturbance_set, form_probability
+from trajflow.reference import random_encounters
 
 T = 10.0
 

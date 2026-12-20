@@ -3,8 +3,8 @@
 import numpy as np
 import pytest
 
-from pyssms import indicators, rectangle
-from pyssms.contact import FACES, avoided_contact_faces, contact_faces
+from trajflow import indicators, rectangle
+from trajflow.contact import FACES, avoided_contact_faces, contact_faces
 
 
 def _step_contact(shape1, p1, v1, shape2, p2, v2, dt=1e-4, horizon=10.0):

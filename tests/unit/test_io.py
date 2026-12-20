@@ -5,8 +5,8 @@ import struct
 import numpy as np
 import pytest
 
-from pyssms import datasets, io
-from pyssms.trajectories import from_arrays
+from trajflow import datasets, io
+from trajflow.trajectories import from_arrays
 
 
 def _traj():

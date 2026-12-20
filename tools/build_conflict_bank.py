@@ -3,10 +3,10 @@
 Usage: ``python tools/build_conflict_bank.py [--workers N]`` (after the archives were unpacked to
 ``data_raw/ngsim/<site>/``; see ``docs/ngsim_notes.md``). Every period is processed in its own child
 process (windows of the period go to ``runs_local/bank/<site>_<period>.npz``, resumable), then the
-parts are joined. Writes into ``src/pyssms/data/``:
+parts are joined. Writes into ``src/trajflow/data/``:
 
 * ``conflict_bank_ngsim.npz``: windows around the most severe encounters of every period of
-  US-101, I-80, Lankershim and Peachtree (causal smoothing, 5 frames; see ``pyssms.bank`` for what
+  US-101, I-80, Lankershim and Peachtree (causal smoothing, 5 frames; see ``trajflow.bank`` for what
   that bank is and is not);
 * ``NGSIM_LICENSE.txt`` and ``NGSIM_CC-BY-2.0_legalcode.html``: the licence text of the archives,
   copied unchanged (the plain text is only the visible text of ``ngsim-license.htm``);
@@ -29,10 +29,10 @@ from pathlib import Path
 
 import numpy as np
 
-from pyssms import bank, io, preprocessing
+from trajflow import bank, io, preprocessing
 
 SITES = ("US-101", "I-80", "Lankershim", "Peachtree")
-OUT = Path("src/pyssms/data")
+OUT = Path("src/trajflow/data")
 PARTS = Path("runs_local") / "bank"
 
 
@@ -103,6 +103,10 @@ def main(workers: int) -> None:
         "five LevelX data sets (RWTH Aachen / fka); aggregates only, produced by "
         "tools/levelx_diamond.py with the settings in docs/diamond_*.md."
     )
+    # terms and citations travel with the numbers (see DATA_NOTICE.md); keep them on a rebuild
+    old = json.loads((OUT / "summary_levelx.json").read_text(encoding="utf-8"))
+    summary["_terms"] = old["_terms"]
+    summary["_schema"] = old.get("_schema", "trajflow summary_levelx 2")
     (OUT / "summary_levelx.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
     print("summary written")
 

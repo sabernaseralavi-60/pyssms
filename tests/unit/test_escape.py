@@ -3,11 +3,11 @@
 import numpy as np
 import pytest
 
-from pyssms import rectangle
-from pyssms.escape import required_braking, virtual_clock
-from pyssms.reference import random_encounters
-from pyssms.stories import Story, first_contact
-from pyssms.timetime import constraint_rows
+from trajflow import rectangle
+from trajflow.escape import required_braking, virtual_clock
+from trajflow.reference import random_encounters
+from trajflow.stories import Story, first_contact
+from trajflow.timetime import constraint_rows
 
 T = 10.0
 

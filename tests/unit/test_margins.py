@@ -3,9 +3,9 @@
 import numpy as np
 import pytest
 
-from pyssms import indicators
-from pyssms.margins import lateral_margin
-from pyssms.reference import random_encounters
+from trajflow import indicators
+from trajflow.margins import lateral_margin
+from trajflow.reference import random_encounters
 
 L, W = 4.5, 1.8
 
@@ -24,7 +24,7 @@ def _margin(e, horizon=10.0):
 
 
 def test_overtaking_in_the_adjacent_lane_needs_lane_width_minus_body_width():
-    from pyssms.reference.scenarios import Encounters
+    from trajflow.reference.scenarios import Encounters
 
     one = lambda *x: np.array([x], float)  # noqa: E731
     e = Encounters(

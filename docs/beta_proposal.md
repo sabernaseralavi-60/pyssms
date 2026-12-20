@@ -22,14 +22,14 @@ Candidate definitions, from simplest to richest (none validated):
 
 ## Update 2026-11-01: option 3 as a geometric object (implemented, scales still open)
 
-`pyssms.disturbance` computes the disturbance set D in the plane of the clock shift delta (s) and a
+`trajflow.disturbance` computes the disturbance set D in the plane of the clock shift delta (s) and a
 sideways shift eps (m) of one path: the pairs for which the disturbed straight-line encounter
 overlaps within the horizon. D is a convex polygon (projection of a convex polytope; exact
 Fourier-Motzkin elimination). Then:
 
 * the undisturbed encounter is the origin; it lies in D exactly on a collision course (state A);
 * Time Advantage (option 1) and the lateral margin (option 2) are the shortest distances to D along
-  the two axes (checked against `pyssms.timetime` and `pyssms.margins`);
+  the two axes (checked against `trajflow.timetime` and `trajflow.margins`);
 * the signed distance `beta` from the origin to D in the scaled coordinates
   `(delta/sigma_delta, eps/sigma_eps)` is continuous through A, B and C; `Phi(-beta)` is the
   Hasofer-Lind approximation of a collision-course probability (exact for a half-plane D).

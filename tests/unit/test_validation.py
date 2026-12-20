@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from pyssms import validation as v
+from trajflow import validation as v
 
 
 def _compute():

@@ -4,7 +4,7 @@ Usage: ``python tools/ngsim_run.py [--raw] [--workers N] [--only SITE]`` (sites:
 Lankershim, Peachtree). Files are read from ``data_raw/ngsim/<site>/vehicle-trajectory-data/*/``
 (the unpacked FHWA archives; the licence text of each archive, CC BY 2.0 with credit to FHWA and
 NGSIM, is in the same folders). By default the positions are smoothed with a **causal** trailing mean
-of 5 frames (0.5 s, :func:`pyssms.preprocessing.smooth_trajectories`) before anything is computed;
+of 5 frames (0.5 s, :func:`trajflow.preprocessing.smooth_trajectories`) before anything is computed;
 ``--raw`` skips the smoothing and writes to ``NGSIM_raw`` (a sensitivity check). Per period the
 aggregates are written to ``runs_local/diamond/<NGSIM|NGSIM_raw>/<site>_<period>.json`` and finally
 summed into ``docs/diamond_NGSIM.md`` / ``.json``. Descriptive; nothing here validates an indicator.
@@ -23,7 +23,7 @@ from pathlib import Path
 
 import levelx_diamond as ld
 
-from pyssms import io, preprocessing
+from trajflow import io, preprocessing
 
 SITES = ("US-101", "I-80", "Lankershim", "Peachtree")
 WINDOW = 5

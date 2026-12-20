@@ -1,0 +1,29 @@
+# Compatibility distribution: `pip install pyssms` (>= 0.2.0) installs trajflow and the alias
+# package `pyssms`, so code written for pyssms 0.1.0 keeps working. Built by the release workflow
+# with the same version as trajflow (`python -m build compat/pyssms`).
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pyssms"
+version = "0.2.0"
+description = "Former name of trajflow: installs trajflow and keeps `import pyssms` working."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "BSD-3-Clause" }
+dependencies = ["trajflow==0.2.0"]
+classifiers = [
+    "Development Status :: 7 - Inactive",
+    "License :: OSI Approved :: BSD License",
+    "Programming Language :: Python :: 3",
+]
+
+[project.urls]
+Homepage = "https://github.com/sabernaseralavi-60/pyssms"
+
+[tool.hatch.build.targets.wheel]
+packages = ["pyssms"]
+
+[tool.hatch.build.targets.sdist]
+only-include = ["pyssms", "README.md", "pyproject.toml"]

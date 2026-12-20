@@ -3,11 +3,11 @@
 import numpy as np
 import pytest
 
-from pyssms import indicators, rectangle
-from pyssms.disturbance import disturbance_set, form_probability
-from pyssms.margins import lateral_margin
-from pyssms.reference import random_encounters
-from pyssms.reference.scenarios import Encounters
+from trajflow import indicators, rectangle
+from trajflow.disturbance import disturbance_set, form_probability
+from trajflow.margins import lateral_margin
+from trajflow.reference import random_encounters
+from trajflow.reference.scenarios import Encounters
 
 L, W = 4.5, 1.8
 T = 10.0
@@ -181,7 +181,7 @@ def test_form_probability_against_monte_carlo_for_a_half_plane_like_set():
     beta = d.signed_margin(sd, se)[0]
     rng = np.random.default_rng(11)
     m = 100_000
-    from pyssms.disturbance import DisturbanceSet
+    from trajflow.disturbance import DisturbanceSet
 
     big = DisturbanceSet(np.repeat(d.g, m, 0), np.repeat(d.h, m, 0), np.repeat(d.empty, m, 0))
     hit = big.contains(rng.normal(0, sd, m), rng.normal(0, se, m)).mean()

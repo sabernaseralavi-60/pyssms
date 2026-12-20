@@ -1,4 +1,4 @@
-# Pitfalls found while building pyssms
+# Pitfalls found while building pyssms (now trajflow)
 
 * Implementing Appendix A of Laureshyn et al. (2010) from the journal's "article in press" PDF
   gives a wrong sign: Eqs. (8) and (9) lack the leading minus sign there and return minus the

@@ -1,4 +1,4 @@
-# NGSIM in pyssms: source, licence, decisions and checks
+# NGSIM in trajflow: source, licence, decisions and checks
 
 *Written 2026-11-07. Everything below was read from the files and run in this repository.*
 
@@ -22,7 +22,7 @@ code (`creative-commons-deed.html`, Attribution 2.0) is shipped with the bank.
 Consequences for the package:
 
 * windows cut from NGSIM may be redistributed inside the wheel **with** the credit and the licence
-  statement: they are in `src/pyssms/data/` together with `NGSIM_LICENSE.txt` and
+  statement: they are in `src/trajflow/data/` together with `NGSIM_LICENSE.txt` and
   `NGSIM_CC-BY-2.0_legalcode.html`, and `ConflictBank.info` names the licence;
 * the package's own BSD-3-Clause licence does not apply to those data; `README.md` says so;
 * a relayed claim that NGSIM is "public domain / CC0" was **not** adopted: it contradicts the
@@ -33,7 +33,7 @@ The German LevelX data sets are different: their terms were relayed, not read (s
 repository stays private until the providers' terms for those aggregates are read in the approval
 e-mails.
 
-## What the reader does (`pyssms.io.read_ngsim`)
+## What the reader does (`trajflow.io.read_ngsim`)
 
 * Columns 1-14 of the data dictionary (id, frame, total frames, epoch ms, local X/Y, global X/Y,
   length, width, class, speed, acceleration, lane); feet to metres; 10 Hz.
@@ -52,7 +52,7 @@ US-101, 4.8 m/s2 on I-80), and the speed column differs from the derivative of t
 0.2 to 0.7 m/s RMS. Literature on these defects exists (e.g. Thiemann, Treiber and Kesting, TRR 2088,
 2008, doi:10.3141/2088-10; Montanino and Punzo, Transp. Res. B 80, 2015,
 doi:10.1016/j.trb.2015.06.010; both found and checked in Crossref on 2026-11-07, **not read in full
-here**). Hence `pyssms.preprocessing`: positions are smoothed (causally by default) and speed and
+here**). Hence `trajflow.preprocessing`: positions are smoothed (causally by default) and speed and
 acceleration derived from them. A trailing mean of 5 frames lags the true position by 2 frames (0.2
 s); that is a bias of the TTC computed from it, not a free lunch (tested in
 `tests/unit/test_ngsim_bank.py`).
@@ -64,7 +64,7 @@ s); that is a bias of the TTC computed from it, not a free lunch (tested in
   5-frame mean. `--raw --only Peachtree` is a sensitivity run (`docs/diamond_NGSIM_raw.md`): it uses the data set's own positions and its speed column. At Peachtree Street the share of pairs reaching TTC <= 1.5 s is 4.4% raw against 7.0% smoothed, and 46.0% against 38.4% never overlapping, so the NGSIM counts depend on this step (the two runs differ in both positions and the speed source).
 * `tools/ngsim_ssm1d.py`: ten car-following measures on the freeway files (leader = the data set's
   preceding vehicle) -> `docs/ngsim_ssm1d_descriptive.md`.
-* `tools/build_conflict_bank.py`: the shipped bank (`pyssms.datasets.load_conflict_bank("ngsim")`).
+* `tools/build_conflict_bank.py`: the shipped bank (`trajflow.datasets.load_conflict_bank("ngsim")`).
   The windows are chosen by the package's own indicators, so they are examples, not a sample.
 
 A process-pool run of the hierarchy exhausted the memory (about 5 GB per worker because every

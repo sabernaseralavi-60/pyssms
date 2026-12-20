@@ -52,3 +52,6 @@ paper_softwarex/Guide for authors*.pdf
 
 # submission folder: guide text (third party) is kept out of git
 paper_softwarex/submission/**/lit/
+
+# Licensed books (reference reading only; never commit)
+book/

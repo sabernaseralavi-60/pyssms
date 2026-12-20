@@ -3,8 +3,8 @@
 import numpy as np
 import pytest
 
-from pyssms import conflict_polygon, indicators, indicators_rect, rectangle
-from pyssms.reference import random_encounters
+from trajflow import conflict_polygon, indicators, indicators_rect, rectangle
+from trajflow.reference import random_encounters
 
 L, W = 4.5, 1.8
 
@@ -131,7 +131,7 @@ def test_block_size_does_not_change_the_result() -> None:
 @pytest.mark.parametrize("kind", ["generic", "parallel", "axis_aligned", "stopped", "overlap"])
 def test_fast_form_gives_the_same_indicators(kind):
     """The 8-row form (side faces folded into the horizon box) describes the same polygon."""
-    from pyssms.reference import random_encounters
+    from trajflow.reference import random_encounters
 
     e = random_encounters(20000, kind=kind, seed=11)
     slow = indicators(e.shape1, e.pos1, e.vel1, e.shape2, e.pos2, e.vel2, 60.0, fast=False)
@@ -145,7 +145,7 @@ def test_fast_form_gives_the_same_indicators(kind):
 
 
 def test_fast_form_is_used_only_where_the_side_faces_are_axis_parallel():
-    from pyssms.timetime import _side_rows_axis_parallel, constraint_rows
+    from trajflow.timetime import _side_rows_axis_parallel, constraint_rows
 
     n = 5
     rng = np.random.default_rng(3)

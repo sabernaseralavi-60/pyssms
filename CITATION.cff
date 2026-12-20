@@ -1,10 +1,13 @@
 cff-version: 1.2.0
-message: "If you use pyssms, please cite it as below."
-title: "pyssms: surrogate safety indicators for road-user encounters on a time-time conflict polygon"
-version: 0.1.0
-date-released: 2026-11-08
+message: "If you use trajflow (formerly pyssms), please cite it as below."
+title: "trajflow: trajectory-based traffic analysis, from surrogate safety indicators on a time-time conflict polygon to traffic flow and driver behaviour"
+version: 0.2.0
+date-released: 2026-12-20
 license: BSD-3-Clause
-doi: 10.5281/zenodo.24050397
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24050397
+    description: "Version 0.1.0, released as pyssms"
 repository-code: "https://github.com/sabernaseralavi-60/pyssms"
 authors:
   - family-names: Naseralavi
@@ -21,5 +24,10 @@ keywords:
   - traffic conflict
   - road safety
   - trajectory data
+  - traffic flow
+  - car-following
+  - lane change
+  - gap acceptance
+  - calibration
 abstract: >-
-  Continuous surrogate safety indicators for road-user encounters: TTC, Time Advantage, T2 and Time Gap for arbitrary approach angles, computed exactly on a time-time conflict polygon.
+  Trajectory-based traffic analysis: continuous surrogate safety indicators for road-user encounters (TTC, Time Advantage, T2 and Time Gap for arbitrary approach angles, computed exactly on a time-time conflict polygon), traffic flow measurement, car-following, lane-change and gap-acceptance models, calibration, optimisation and energy. Formerly pyssms.

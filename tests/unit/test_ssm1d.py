@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from pyssms.ssm1d import dcia, drac, mdrac, mpsd, psd, sdi, ttc_poly, ttcd
+from trajflow.ssm1d import dcia, drac, mdrac, mpsd, psd, sdi, ttc_poly, ttcd
 
 RNG = np.random.default_rng(7)
 T = np.arange(0.0, 60.0, 1e-3)

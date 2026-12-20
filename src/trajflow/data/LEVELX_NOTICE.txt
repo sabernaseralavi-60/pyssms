@@ -1,0 +1,30 @@
+trajflow/data/summary_levelx.json - terms of use
+This file is derived from the LevelX drone data sets highD, inD, rounD, exiD and uniD
+(leveLXData, levelxdata.com). It is NOT covered by the BSD-3-Clause licence of the trajflow code.
+
+What it contains: for each data set and location, counts of candidate road-user pairs per
+hierarchy level and closing-speed class, pooled over all processed recordings, and RMS scales of
+the constant-velocity prediction error per horizon. It contains no trajectory, track id,
+coordinate, time stamp, frame number, recording id or value of an individual road user, and it
+cannot be used to recover the data sets or anything similar in character.
+
+Terms (from the data-set licences): use for non-commercial purposes only (for example academic
+research, teaching, scientific publications); no commercial use of this file or of works derived
+from it; the data are provided "as is"; any work that uses this file must cite the data sets:
+
+  highD  Krajewski R, Bock J, Kloeker L, Eckstein L. The highD dataset: a drone dataset of
+         naturalistic vehicle trajectories on German highways for validation of highly automated
+         driving systems. ITSC 2018, 2118-2125. doi:10.1109/ITSC.2018.8569552
+  inD    Bock J, Krajewski R, Moers T, Runde S, Vater L, Eckstein L. The inD dataset: a drone
+         dataset of naturalistic road user trajectories at German intersections. IEEE IV 2020,
+         1929-1934. doi:10.1109/IV47402.2020.9304839
+  rounD  Krajewski R, Moers T, Bock J, Vater L, Eckstein L. The rounD dataset: a drone dataset of
+         road user trajectories at roundabouts in Germany. ITSC 2020, 1-6.
+         doi:10.1109/ITSC45102.2020.9294728
+  exiD   Moers T, Vater L, Krajewski R, Bock J, Zlocki A, Eckstein L. The exiD dataset: a
+         real-world trajectory dataset of highly interactive highway scenarios in Germany.
+         IEEE IV 2022, 958-964. doi:10.1109/IV51971.2022.9827305
+  uniD   leveLXData by fka GmbH. uniD: The University Drone Dataset. 2021.
+         https://levelxdata.com/unid-dataset/
+
+The trajectories themselves are available only from the providers, on application.

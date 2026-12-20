@@ -28,7 +28,7 @@ The table says exactly what each reader was checked against.
 | Aimsun | no fixed trajectory file layout is known to this package | - | use `read_table` with a column map, or export `.trj` |
 
 SUMO already has its own SSM device (`sumo.dlr.de/docs/Simulation/Output/SSM_Device.html`) which
-writes TTC, PET and related measures during the run; `pyssms` works on the trajectories afterwards
+writes TTC, PET and related measures during the run; `trajflow` works on the trajectories afterwards
 and adds the polygon indicators (TAdv, T2, TG, margins), so the two are complements, not rivals.
 
 ## What was run on the real data (2026-11-03)

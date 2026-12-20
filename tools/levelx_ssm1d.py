@@ -1,4 +1,4 @@
-"""Descriptive statistics of the ten car-following measures (``pyssms.ssm1d``) on LevelX data.
+"""Descriptive statistics of the ten car-following measures (``trajflow.ssm1d``) on LevelX data.
 
 Usage: ``python tools/levelx_ssm1d.py highD [limit] [--workers N]`` (also ``exiD``).
 
@@ -25,10 +25,10 @@ from typing import Any
 
 import numpy as np
 
-from pyssms import io, rectangle, ssm1d
-from pyssms.disturbance import disturbance_set
-from pyssms.escape import required_braking
-from pyssms.timetime import indicators
+from trajflow import io, rectangle, ssm1d
+from trajflow.disturbance import disturbance_set
+from trajflow.escape import required_braking
+from trajflow.timetime import indicators
 
 FOLDERS = {"exiD": "exiD-dataset-v2.1", "highD": "highD-dataset-v1.0"}
 # ---- fixed before the run (assumptions of the stories, not data; the 2025 paper gives no values)

@@ -17,7 +17,7 @@ a time-stepped overlap search agree with the collision (both scenarios at 9/19 s
 import numpy as np
 import pytest
 
-from pyssms import indicators_rect
+from trajflow import indicators_rect
 
 V1 = 19.0
 CENTRE_DISTANCE = 12.5  # front bumper 10 m from the crossing centre, body 5 m long

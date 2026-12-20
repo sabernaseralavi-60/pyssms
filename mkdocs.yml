@@ -1,10 +1,21 @@
-site_name: pyssms
-site_description: Continuous surrogate safety indicators for road-user encounters: TTC, Time Advantage, T2 and Time Gap for arbitrary approach angles, computed exactly on a time-time conflict polygon.
+site_name: trajflow
+site_description: Trajectory-based traffic analysis in Python - surrogate safety indicators, traffic flow, car-following, lane-change and gap-acceptance models, calibration, optimisation and energy.
 repo_url: https://github.com/sabernaseralavi-60/pyssms
 theme:
   name: material
 nav:
   - Home: index.md
+  - Safety indicators (methods): methods.md
   - Validation: validation.md
   - Trajectory input and scenarios: io_and_scenarios.md
   - Data notes: data_notes.md
+  - Car-following models: car_following.md
+  - Calibration (fitting): fitting.md
+  - Lane changing: lane_change.md
+  - Gap acceptance: gap_acceptance.md
+  - Machine learning (ml): ml.md
+  - Optimisation (optim): optim.md
+  - Traffic flow (context, flow): flow.md
+  - Fuel, energy and emissions: energy.md
+  - Extending trajflow: extending.md
+  - API reference: api.md

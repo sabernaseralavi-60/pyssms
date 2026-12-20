@@ -3,9 +3,9 @@
 import numpy as np
 import pytest
 
-from pyssms.reference import random_encounters
-from pyssms.stories import Story, first_contact, profile
-from pyssms.timetime import indicators
+from trajflow.reference import random_encounters
+from trajflow.stories import Story, first_contact, profile
+from trajflow.timetime import indicators
 
 
 def _dirs(e):

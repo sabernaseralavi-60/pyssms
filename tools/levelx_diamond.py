@@ -7,7 +7,7 @@ are written at once to ``runs_local/diamond/<name>/<NN>.json`` (git-ignored). A 
 file already exists with the same settings is skipped, so an interrupted run can simply be started
 again. At the end the files are summed into ``docs/diamond_<name>.md`` and ``.json`` (aggregates
 only: counts and scales, no trajectories). Recordings are read through the bit-identical ``.npz``
-cache (:func:`pyssms.io.load_levelx_fast`). Descriptive, not a hypothesis test: nothing here
+cache (:func:`trajflow.io.load_levelx_fast`). Descriptive, not a hypothesis test: nothing here
 validates an indicator.
 
 ``limit`` keeps the first ``limit`` recordings (numerical order); ``--workers`` sets the number of
@@ -27,7 +27,7 @@ from typing import Any
 
 import numpy as np
 
-from pyssms import calibration, hierarchy, io, process
+from trajflow import calibration, hierarchy, io, process
 
 FOLDERS = {
     "inD": "inD-dataset-v1.1",

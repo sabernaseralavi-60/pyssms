@@ -3,8 +3,8 @@
 import numpy as np
 import pytest
 
-from pyssms import bank, datasets, io, preprocessing
-from pyssms.trajectories import from_arrays
+from trajflow import bank, datasets, io, preprocessing
+from trajflow.trajectories import from_arrays
 
 FT = 0.3048
 
@@ -82,7 +82,7 @@ def test_smooth_trajectories_reduces_noise_and_keeps_labels():
     tr = from_arrays(t=t, uid=np.zeros(t.size), x=x, y=np.zeros_like(t), length=4.5, width=1.8)
     for causal, win in ((True, 5), (False, 5)):
         sm = preprocessing.smooth_trajectories(tr, window=win, causal=causal)
-        assert sm.meta["smoothing"] == {"window": win, "causal": causal}
+        assert sm.meta["smoothing"] == {"method": "moving_average", "window": win, "causal": causal}
         assert np.std(sm.vx[10:-10] - 10.0) < np.std(tr.vx[10:-10] - 10.0)
         np.testing.assert_array_equal(sm.uid, tr.uid)
         np.testing.assert_allclose(sm.length, tr.length)
@@ -140,7 +140,7 @@ def test_shipped_bank_and_summary():
     w = b.window(0)
     assert len(w) > 20 and set(w.ids.tolist()) == {0, 1}
     # the table agrees with the indicators recomputed from the shipped window itself
-    from pyssms import process
+    from trajflow import process
 
     checked = 0
     for k in b.select("A")[:6]:
@@ -161,7 +161,7 @@ def test_shipped_bank_and_summary():
     assert {"inD", "rounD", "uniD", "exiD", "highD"} <= set(s)
     from importlib import resources
 
-    d = resources.files("pyssms").joinpath("data")
+    d = resources.files("trajflow").joinpath("data")
     assert "FHWA" in d.joinpath("NGSIM_LICENSE.txt").read_text(encoding="utf-8")
     size = len(d.joinpath("conflict_bank_ngsim.npz").read_bytes())
     assert size < 3_000_000
@@ -172,8 +172,8 @@ def test_viz_smoke():
     import matplotlib
 
     matplotlib.use("Agg")
-    from pyssms import process, rectangle, viz
-    from pyssms.disturbance import disturbance_set
+    from trajflow import process, rectangle, viz
+    from trajflow.disturbance import disturbance_set
 
     s = rectangle(np.array([0.0]), 4.5, 1.8)
     s2 = rectangle(np.array([np.pi / 2]), 4.5, 1.8)

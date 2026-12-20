@@ -6,12 +6,12 @@ import numpy as np
 import pytest
 import yaml
 
-from pyssms.severity import MASS_RATIO_TO_CAR, delta_v, extended_delta_v, reduced_velocity
+from trajflow.severity import MASS_RATIO_TO_CAR, delta_v, extended_delta_v, reduced_velocity
 
 
 def _rows():
     text = (
-        resources.files("pyssms.validation")
+        resources.files("trajflow.validation")
         .joinpath("data/laureshyn2017_table1.yaml")
         .read_text(encoding="utf-8")
     )

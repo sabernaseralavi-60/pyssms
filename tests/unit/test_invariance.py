@@ -3,10 +3,10 @@
 import numpy as np
 import pytest
 
-from pyssms import indicators
-from pyssms.disturbance import disturbance_set
-from pyssms.margins import lateral_margin
-from pyssms.reference import random_encounters
+from trajflow import indicators
+from trajflow.disturbance import disturbance_set
+from trajflow.margins import lateral_margin
+from trajflow.reference import random_encounters
 
 T = 10.0
 N = 3000

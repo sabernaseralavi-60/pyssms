@@ -4,6 +4,7 @@ jobs:
   test:
     runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
         python: ["3.10", "3.13"]
@@ -12,7 +13,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: pip install -e ".[dev]"
+      - run: pip install -e ".[dev,fit,ml,optim]" statsmodels
+      # Optional back ends; their tests are skipped where a package cannot be installed.
+      - run: pip install biogeme mealpy || echo "optional back ends not installed"
+        shell: bash
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu || echo "torch not installed"
+        shell: bash
       - run: ruff check src tests
       - run: mypy
       - run: pytest   # data/network tests are excluded by default (no microdata in CI)

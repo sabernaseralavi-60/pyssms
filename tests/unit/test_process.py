@@ -3,8 +3,8 @@
 import numpy as np
 import pytest
 
-from pyssms import calibration, datasets, hierarchy, process, scenario
-from pyssms.trajectories import from_arrays
+from trajflow import calibration, datasets, hierarchy, process, scenario
+from trajflow.trajectories import from_arrays
 
 
 def _two_cars(delta, v=10.0, dt=0.04, dur=14.0):

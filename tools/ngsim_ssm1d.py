@@ -6,8 +6,8 @@ indicators of the same pairs), with the NGSIM-specific decisions **fixed before 
 
 * leader = the data set's ``Preceding Vehicle`` (column 15; same lane), kept where the clear gap along
   the follower's heading is positive and at most ``GAP_MAX``;
-* positions: front centre moved to the body centre (``pyssms.io.read_ngsim``, local coordinates),
-  then a causal 5-frame trailing mean (``pyssms.preprocessing``); speed: backward difference of the
+* positions: front centre moved to the body centre (``trajflow.io.read_ngsim``, local coordinates),
+  then a causal 5-frame trailing mean (``trajflow.preprocessing``); speed: backward difference of the
   smoothed position; acceleration: causal 5-frame mean of the backward difference of the speed;
   the data set's own speed and acceleration columns are not used for the measures (they are known to
   be inconsistent with the positions);
@@ -33,7 +33,7 @@ from pathlib import Path
 import levelx_ssm1d as L
 import numpy as np
 
-from pyssms import io, preprocessing
+from trajflow import io, preprocessing
 
 SITES = ("US-101", "I-80")
 NAME = "NGSIM"

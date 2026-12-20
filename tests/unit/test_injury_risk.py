@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from pyssms.severity import (
+from trajflow.severity import (
     INJURY_COEFFICIENTS,
     extended_closing_speed,
     injury_risk,

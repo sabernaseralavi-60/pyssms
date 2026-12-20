@@ -9,8 +9,8 @@ from __future__ import annotations
 from datetime import date
 from pathlib import Path
 
-import pyssms
-from pyssms import validation as v
+import trajflow
+from trajflow import validation as v
 
 OUT = Path(__file__).resolve().parents[1] / "docs" / "validation.md"
 CONTEXTS = {
@@ -19,7 +19,7 @@ CONTEXTS = {
 
 
 def main() -> None:
-    version = pyssms.__version__
+    version = trajflow.__version__
     lines = [
         "# Validation against published results",
         "",

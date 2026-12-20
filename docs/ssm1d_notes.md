@@ -1,4 +1,4 @@
-# Notes on the ten car-following measures (module `pyssms.ssm1d`)
+# Notes on the ten car-following measures (module `trajflow.ssm1d`)
 
 Source: Naseralavi, Soltanirad, Ranjbar, Jimee, Lucero, Baghersad, Mazaheri (2025), *Future Transportation*
 5(3), 86, Table 1 (the ten measures), Table 3 and Eqs. (1)-(9). Each measure is written from the
@@ -37,4 +37,4 @@ numerical consequences where they are testable.
 * PSD and MPSD use the follower's own speed as approach speed.
 * The polynomial TTCs ignore that a road user cannot reverse (as in the paper's stories).
 * No measure here is two-dimensional; the extension along the path coordinate `sigma` of
-  `pyssms.stories` is a proposal, not implemented.
+  `trajflow.stories` is a proposal, not implemented.

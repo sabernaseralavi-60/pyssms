@@ -3,9 +3,9 @@
 import numpy as np
 import pytest
 
-from pyssms.geometry import rectangle_corners
-from pyssms.reference import appendix_a, random_encounters
-from pyssms.timetime import indicators
+from trajflow.geometry import rectangle_corners
+from trajflow.reference import appendix_a, random_encounters
+from trajflow.timetime import indicators
 
 T = 60.0
 

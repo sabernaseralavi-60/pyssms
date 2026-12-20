@@ -21,13 +21,13 @@ polygon `K`. Undisturbed motion is the diagonal `tau1 = tau2`.
 | TG | `min max(tau1, tau2)` over `K` |
 | state | A if TTC exists, B if `K` is non-empty, C if `K` is empty |
 
-Implementation (`pyssms.timetime`): all pairwise intersections of the constraint lines are
+Implementation (`trajflow.timetime`): all pairwise intersections of the constraint lines are
 tested for feasibility (exact vertex enumeration); TTC is the lower end of the chord of the
 diagonal. Rank-deficient cases (parallel paths, a standing road user, both standing) need no
 special code: a row without `tau`-dependence is a constant test, and the horizon box bounds the
 strip. Ties of TAdv are broken by the smallest T2. Optima on the horizon edge give `NaN`.
 
-## Reading of Appendix A (`pyssms.reference.laureshyn2010`)
+## Reading of Appendix A (`trajflow.reference.laureshyn2010`)
 
 1. **Eqs. (8) and (9) sign.** Substituting Eq. (4) into Eq. (6) gives
    `t = -[(y_p - y_ln1) - k (x_p - x_ln1)] / [(v_py - v_lny) - k (v_px - v_lnx)]`. This is the
@@ -49,7 +49,7 @@ strip. Ties of TAdv are broken by the smallest T2. Optima on the horizon edge gi
    collision course; TG = TTC for a combination on a collision course (as printed), minimum
    over combinations otherwise.
 
-## Disturbance set D (`pyssms.disturbance`)
+## Disturbance set D (`trajflow.disturbance`)
 
 Delay one road user by `delta = tau1 - tau2` (the diagonal of the time-time plane is `delta = 0`) and
 shift the path of road user 2 by `eps` metres along a unit vector `u`. With `tau2 = t` and
@@ -62,7 +62,7 @@ to `D` along the `delta` axis = Time Advantage, along the `eps` axis = lateral m
 (both checked against `timetime` and `margins`); the signed distance in scaled coordinates is
 `beta`. `Phi(-beta)` is the first-order reliability approximation (exact for a half-plane D).
 
-## Evasive capacity by braking (`pyssms.escape`)
+## Evasive capacity by braking (`trajflow.escape`)
 
 Braking at `a` from speed `v` gives travelled distance `sigma(t)`; on a straight path that is the
 position of a constant-velocity road user at the virtual clock `tau(t) = sigma(t)/v`, so braking of
@@ -72,7 +72,7 @@ encounters). `required_braking` returns the smallest deceleration on a grid (the
 bisection) with a contact-free outcome; braking is not always the right action, so this is not a
 monotone threshold. Swerving is not modelled.
 
-## Stories on the overlap polygon (`pyssms.stories`)
+## Stories on the overlap polygon (`trajflow.stories`)
 
 For straight paths with unit directions `d_i`, body `i` is at `c_i + sigma_i d_i`. The set of
 travelled-distance pairs `(sigma1, sigma2)` at which the bodies overlap,

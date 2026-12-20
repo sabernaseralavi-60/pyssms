@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/platform-Linux%20%7C%20Windows%20%7C%20macOS-0B6E99" alt="platforms">
   <a href="LICENSE.txt"><img src="https://img.shields.io/badge/license-BSD--3--Clause-2E7D32" alt="BSD-3-Clause"></a>
   <a href="https://doi.org/10.1016/j.softx.2026.103288"><img src="https://img.shields.io/badge/SoftwareX-10.1016%2Fj.softx.2026.103288-E9711C" alt="SoftwareX article"></a>
-  <a href="https://doi.org/10.5281/zenodo.24050397"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24050397.svg" alt="DOI"></a>
+  <a href="https://doi.org/10.5281/zenodo.24050396"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24050396.svg" alt="DOI (all versions)"></a>
 </p>
 
 <p align="center">
@@ -152,8 +152,9 @@ archive ([CITATION.cff](CITATION.cff)):
 > indicators and car-following surrogate safety measures. *SoftwareX*, 36, 103288.
 > [doi:10.1016/j.softx.2026.103288](https://doi.org/10.1016/j.softx.2026.103288)
 
-Version 0.1.0 is archived as [10.5281/zenodo.24050397](https://doi.org/10.5281/zenodo.24050397); every release gets
-its own archive.
+Software archives on Zenodo: all versions [10.5281/zenodo.24050396](https://doi.org/10.5281/zenodo.24050396);
+0.2.0 [10.5281/zenodo.25460790](https://doi.org/10.5281/zenodo.25460790); 0.1.0 (as pyssms)
+[10.5281/zenodo.24050397](https://doi.org/10.5281/zenodo.24050397).
 
 ## Contributing
 

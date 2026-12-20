@@ -140,9 +140,9 @@ def following_pairs(
     keep = (gap > min_gap) & (gap <= max_gap)
     if lateral_max is not None:
         keep &= lateral <= (traj.width[rl] + traj.width[rf]) / 2.0 + lateral_max
-    rf, rl, ux, uy, gap, lateral = (a[keep] for a in (rf, rl, ux, uy, gap, lateral))
+    rf, rl, ux, uy, gap, lateral = rf[keep], rl[keep], ux[keep], uy[keep], gap[keep], lateral[keep]
     s = np.lexsort((traj.t[rf], lead_all[rf], traj.uid[rf]))
-    rf, rl, ux, uy, gap, lateral = (a[s] for a in (rf, rl, ux, uy, gap, lateral))
+    rf, rl, ux, uy, gap, lateral = rf[s], rl[s], ux[s], uy[s], gap[s], lateral[s]
     if "ax" in traj.columns and "ay" in traj.columns:
         ax, ay = np.asarray(traj.columns["ax"], float), np.asarray(traj.columns["ay"], float)
         a_f, a_l = ax[rf] * ux + ay[rf] * uy, ax[rl] * ux + ay[rl] * uy

@@ -65,7 +65,7 @@ class _Builder:
         return uid
 
     def build(self, source: str) -> Trajectories:
-        cat = {k: np.concatenate(v) for k, v in self.rows.items()}
+        cat: dict[str, Any] = {k: np.concatenate(v) for k, v in self.rows.items()}
         return from_arrays(**cat, source=f"synthetic: {source}", meta={"synthetic": True})
 
 

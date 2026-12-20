@@ -22,6 +22,7 @@ trajflow is modular and open: a new car-following model, resampling strategy, op
 | fundamental diagram | `FDModel` subclass: `params` (tuple of `Param`), `speed(k, params)`; optional closed-form `capacity` | `flow.FD_MODELS` | `trajflow.fd_models` | `check_fd_model` |
 | wave-speed estimator | callable `f(field: flow.SpeedField, **options) -> flow.WaveSpeed` | `flow.WAVE_SPEED_ESTIMATORS` | `trajflow.wave_speed_estimators` | `check_wave_speed_estimator` |
 | energy or emission model | class with `name`, `quantity`, `unit`, `total_unit`, `rate(v, a, grade)` (per second, broadcasting, NaN where not admissible) and `describe()`; subclass `energy.EnergyModel` | `energy.ENERGY_MODELS` | `trajflow.energy_models` | `check_energy_model` |
+| multiverse estimand | callable `f(result, outcome, **options)` on an `experiments.ExperimentResult`, returning an object with `describe()`; must not change the result | `experiments.ESTIMANDS` | `trajflow.estimands` | `check_estimand` |
 | ML learner | any scikit-learn compatible estimator or pipeline | none (pass the object) | - | scikit-learn's own `check_estimator` |
 
 ## A new model in a script

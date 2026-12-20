@@ -17,5 +17,6 @@ nav:
   - Optimisation (optim): optim.md
   - Traffic flow (context, flow): flow.md
   - Fuel, energy and emissions: energy.md
+  - Experiments and multiverse analysis: experiments.md
   - Extending trajflow: extending.md
   - API reference: api.md

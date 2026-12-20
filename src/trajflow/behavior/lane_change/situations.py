@@ -331,7 +331,8 @@ class ManeuverStart:
 
     def times(self, events: LaneChangeEvents) -> FloatArray:
         """Decision time per event (s)."""
-        return np.asarray(events.t_start, float).copy()
+        out: FloatArray = np.asarray(events.t_start, np.float64).copy()
+        return out
 
 
 class BeforeCrossing:

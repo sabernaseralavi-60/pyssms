@@ -16,7 +16,8 @@ Every extensible kind of component has one :class:`Registry` (entry-point group 
 * ``flow.FD_MODELS``: fundamental-diagram models (``trajflow.fd_models``);
 * ``flow.DISTRIBUTIONS``: headway, spacing and speed distributions (``trajflow.distributions``);
 * ``flow.WAVE_SPEED_ESTIMATORS``: wave-speed estimators (``trajflow.wave_speed_estimators``);
-* ``energy.ENERGY_MODELS``: fuel, energy and emission models (``trajflow.energy_models``).
+* ``energy.ENERGY_MODELS``: fuel, energy and emission models (``trajflow.energy_models``);
+* ``experiments.ESTIMANDS``: multiverse estimands (``trajflow.estimands``).
 
 A researcher adds a component in two ways, without changing trajflow:
 

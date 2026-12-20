@@ -106,7 +106,7 @@ def _params(m: CarFollowingModel, params: Any, n: int) -> list[dict[str, float]]
 
 
 def _per(value: Any, n: int, what: str) -> FloatArray:
-    arr = np.broadcast_to(np.asarray(value, dtype=float), (n,)).copy()
+    arr: FloatArray = np.broadcast_to(np.asarray(value, dtype=np.float64), (n,)).copy()
     if not np.isfinite(arr).all():
         raise ValueError(f"{what} must be finite")
     return arr
@@ -437,7 +437,7 @@ class RingSimulation(Describable):
     @property
     def density(self) -> float:
         """``n / C`` (veh/m)."""
-        return self.x.shape[1] / self.circumference
+        return float(self.x.shape[1] / self.circumference)
 
     def wrapped(self) -> FloatArray:
         """Positions on the ring, ``x mod C``."""
@@ -522,7 +522,8 @@ def simulate_ring(model: Any, n: int, circumference: float, *, duration: float,
             break
         xs, vs = _step(xs, vs, ak, dt, scheme)
         hist.push(xs, vs)
-    return RingSimulation(rec * dt, out_x, out_v, out_a, out_g, float(circumference), lens,
+    t_rec = np.asarray(rec * dt, dtype=np.float64)
+    return RingSimulation(t_rec, out_x, out_v, out_a, out_g, float(circumference), lens,
                           m.name, plist, hit, first,
                           {"dt": dt, "scheme": scheme, "reaction_time": reaction_time,
                            "noise": None if noise is None else vars(noise).copy(),
@@ -731,7 +732,8 @@ def simulate_road(model: Any, road_length: float, *, duration: float,
         out = act & (xs > road_length)
         t_out[out] = tk + dt
         exited |= out
-    return RoadSimulation(rec * dt, ox, ov, oa, arr, t_in, t_out, float(road_length), lens,
+    t_rec = np.asarray(rec * dt, dtype=np.float64)
+    return RoadSimulation(t_rec, ox, ov, oa, arr, t_in, t_out, float(road_length), lens,
                           m.name, plist, hit, first,
                           {"dt": dt, "scheme": scheme, "reaction_time": reaction_time,
                            "noise": None if noise is None else vars(noise).copy(), "seed": seed,

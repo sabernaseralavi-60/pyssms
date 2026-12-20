@@ -646,7 +646,7 @@ class _Composite(Distribution):
     def _step(hmax: float) -> tuple[FloatArray, float]:
         dh = max(0.005, hmax / 20000)
         n = int(math.ceil(hmax / dh)) + 1
-        return np.arange(n) * dh, dh
+        return np.arange(n, dtype=np.float64) * dh, dh
 
     def logpdf(self, x: ArrayLike, params: Mapping[str, float] | None = None) -> FloatArray:
         """Log density (grid with step at most 5 ms, linear interpolation)."""

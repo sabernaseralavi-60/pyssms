@@ -21,6 +21,7 @@ Trajectory-based traffic analysis in Python. It began as continuous surrogate sa
 | Optimisation | `optim` (search spaces, adapters, fair comparison, profiles) | [Optimisation](optim.md) |
 | Machine learning | `ml` (tasks, grouped resampling, measures, benchmark, tuning) | [Machine learning](ml.md) |
 | Energy | `energy` (fuel, BEV, modal models, VSP) | [Energy](energy.md) |
+| Experiments | `experiments` (universes, multiverse runs, estimands, reports) | [Experiments](experiments.md) |
 | Extension points | `registry`, `testing`, `summary`, `provenance` | [Extending](extending.md), [API reference](api.md) |
 
 Every result object has `describe()` (a small JSON-friendly dictionary); every extensible kind has a registry with an entry-point group and a conformance check.

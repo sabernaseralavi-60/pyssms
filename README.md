@@ -134,6 +134,7 @@ All inputs may be arrays; every result has `describe()`, a small dictionary read
 | Machine learning | `ml` (tasks, grouped resampling, measures, benchmark, tuning) | [Machine learning](docs/ml.md) |
 | Surrogate safety | `safety` (`timetime`, `ssm1d`, `severity`, `contact`, `escape`, `process`, ...) | [Methods](docs/methods.md), [Validation](docs/validation.md) |
 | Energy | `energy` (fuel, battery-electric, modal and VSP models) | [Energy](docs/energy.md) |
+| Experiments | `experiments` (universes of analyst choices, multiverse runs, estimands, reports) | [Experiments](docs/experiments.md) |
 | Extension | `registry`, `testing`, `summary`, `provenance` | [Extending trajflow](docs/extending.md), [API reference](docs/api.md) |
 
 ## Data

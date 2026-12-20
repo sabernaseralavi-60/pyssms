@@ -6477,6 +6477,1044 @@
     ]
    }
   },
+  "trajflow.experiments": {
+   "Bootstrap": {
+    "fields": [
+     "estimate",
+     "draws",
+     "n_boot",
+     "seed",
+     "within",
+     "replicate"
+    ],
+    "kind": "class"
+   },
+   "Dimension": {
+    "fields": [
+     "name",
+     "options",
+     "description",
+     "reference"
+    ],
+    "kind": "class"
+   },
+   "ESTIMANDS": {
+    "kind": "Registry"
+   },
+   "Experiment": {
+    "fields": [
+     "name",
+     "universe",
+     "evaluate",
+     "seed",
+     "frozen",
+     "description"
+    ],
+    "kind": "class"
+   },
+   "ExperimentReport": {
+    "fields": [
+     "header",
+     "undefined",
+     "outcomes",
+     "notes"
+    ],
+    "kind": "class"
+   },
+   "ExperimentResult": {
+    "fields": [
+     "universe",
+     "spec",
+     "unit",
+     "labels",
+     "info",
+     "values",
+     "reasons",
+     "record"
+    ],
+    "kind": "class"
+   },
+   "RankingStability": {
+    "fields": [
+     "outcome",
+     "units",
+     "n_specs",
+     "n_dropped",
+     "kendall_w",
+     "top",
+     "top_share",
+     "top_stays",
+     "reversal",
+     "reversal_rate"
+    ],
+    "kind": "class"
+   },
+   "Spec": {
+    "fields": [
+     "labels",
+     "values",
+     "index",
+     "id"
+    ],
+    "kind": "class"
+   },
+   "SpecificationCurve": {
+    "fields": [
+     "outcome",
+     "unit",
+     "spec",
+     "value",
+     "labels"
+    ],
+    "kind": "class"
+   },
+   "Spread": {
+    "fields": [
+     "outcome",
+     "units",
+     "n_specs",
+     "n_defined",
+     "minimum",
+     "maximum",
+     "ratio",
+     "q25",
+     "q75",
+     "iqr_ratio",
+     "exceed_share",
+     "threshold",
+     "above"
+    ],
+    "kind": "class"
+   },
+   "Undefined": {
+    "fields": [
+     "reason"
+    ],
+    "kind": "class"
+   },
+   "UndefinedOutcome": {
+    "kind": "class"
+   },
+   "Universe": {
+    "fields": [
+     "dimensions",
+     "exclude",
+     "name",
+     "description"
+    ],
+    "kind": "class"
+   },
+   "VarianceDecomposition": {
+    "fields": [
+     "outcome",
+     "transform",
+     "terms",
+     "share",
+     "r2",
+     "residual",
+     "n",
+     "n_dropped"
+    ],
+    "kind": "class"
+   },
+   "bootstrap": {
+    "kind": "function",
+    "params": [
+     [
+      "result",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "statistic",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "within",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "replicate",
+      "POSITIONAL_OR_KEYWORD",
+      "'unit'"
+     ],
+     [
+      "how",
+      "POSITIONAL_OR_KEYWORD",
+      "'mean'"
+     ],
+     [
+      "n_boot",
+      "POSITIONAL_OR_KEYWORD",
+      "999"
+     ],
+     [
+      "seed",
+      "POSITIONAL_OR_KEYWORD",
+      "0"
+     ]
+    ]
+   },
+   "compare": {
+    "kind": "function",
+    "params": [
+     [
+      "universe",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "frozen",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ]
+    ]
+   },
+   "estimate": {
+    "kind": "function",
+    "params": [
+     [
+      "result",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "outcome",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "name",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "options",
+      "VAR_KEYWORD",
+      null
+     ]
+    ]
+   },
+   "freeze": {
+    "kind": "function",
+    "params": [
+     [
+      "universe",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "path",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "overwrite",
+      "POSITIONAL_OR_KEYWORD",
+      "False"
+     ]
+    ]
+   },
+   "kendall_w": {
+    "kind": "function",
+    "params": [
+     [
+      "matrix",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ]
+    ]
+   },
+   "load_result": {
+    "kind": "function",
+    "params": [
+     [
+      "folder",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ]
+    ]
+   },
+   "load_universe": {
+    "kind": "function",
+    "params": [
+     [
+      "path",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ]
+    ]
+   },
+   "ranking_stability": {
+    "kind": "function",
+    "params": [
+     [
+      "result",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "outcome",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "unit",
+      "POSITIONAL_OR_KEYWORD",
+      "'unit'"
+     ],
+     [
+      "higher_first",
+      "POSITIONAL_OR_KEYWORD",
+      "True"
+     ]
+    ]
+   },
+   "report": {
+    "kind": "function",
+    "params": [
+     [
+      "result",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "outcomes",
+      "POSITIONAL_OR_KEYWORD",
+      "None"
+     ],
+     [
+      "unit",
+      "POSITIONAL_OR_KEYWORD",
+      "'unit'"
+     ],
+     [
+      "threshold",
+      "POSITIONAL_OR_KEYWORD",
+      "None"
+     ],
+     [
+      "transform",
+      "POSITIONAL_OR_KEYWORD",
+      "'log'"
+     ]
+    ]
+   },
+   "report_from_folder": {
+    "kind": "function",
+    "params": [
+     [
+      "folder",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "options",
+      "VAR_KEYWORD",
+      null
+     ]
+    ]
+   },
+   "resolve": {
+    "kind": "function",
+    "params": [
+     [
+      "target",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ]
+    ]
+   },
+   "run": {
+    "kind": "function",
+    "params": [
+     [
+      "universe",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "units",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "evaluate",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "unit_info",
+      "KEYWORD_ONLY",
+      "None"
+     ],
+     [
+      "specs",
+      "KEYWORD_ONLY",
+      "None"
+     ],
+     [
+      "seed",
+      "KEYWORD_ONLY",
+      "None"
+     ],
+     [
+      "frozen",
+      "KEYWORD_ONLY",
+      "None"
+     ],
+     [
+      "store",
+      "KEYWORD_ONLY",
+      "None"
+     ],
+     [
+      "data",
+      "KEYWORD_ONLY",
+      "None"
+     ],
+     [
+      "progress",
+      "KEYWORD_ONLY",
+      "None"
+     ],
+     [
+      "note",
+      "KEYWORD_ONLY",
+      "''"
+     ]
+    ]
+   },
+   "spec_seed": {
+    "kind": "function",
+    "params": [
+     [
+      "seed",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "spec_id",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "unit",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ]
+    ]
+   },
+   "specification_curve": {
+    "kind": "function",
+    "params": [
+     [
+      "result",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "outcome",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "unit",
+      "POSITIONAL_OR_KEYWORD",
+      "None"
+     ],
+     [
+      "column",
+      "POSITIONAL_OR_KEYWORD",
+      "'unit'"
+     ]
+    ]
+   },
+   "spread": {
+    "kind": "function",
+    "params": [
+     [
+      "result",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "outcome",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "unit",
+      "POSITIONAL_OR_KEYWORD",
+      "'unit'"
+     ],
+     [
+      "threshold",
+      "POSITIONAL_OR_KEYWORD",
+      "None"
+     ],
+     [
+      "above",
+      "POSITIONAL_OR_KEYWORD",
+      "True"
+     ]
+    ]
+   },
+   "variance_decomposition": {
+    "kind": "function",
+    "params": [
+     [
+      "result",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "outcome",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "transform",
+      "POSITIONAL_OR_KEYWORD",
+      "'log'"
+     ],
+     [
+      "interactions",
+      "POSITIONAL_OR_KEYWORD",
+      "True"
+     ],
+     [
+      "unit",
+      "POSITIONAL_OR_KEYWORD",
+      "'unit'"
+     ]
+    ]
+   }
+  },
+  "trajflow.experiments.estimands": {
+   "Bootstrap": {
+    "fields": [
+     "estimate",
+     "draws",
+     "n_boot",
+     "seed",
+     "within",
+     "replicate"
+    ],
+    "kind": "class"
+   },
+   "ESTIMANDS": {
+    "kind": "Registry"
+   },
+   "RankingStability": {
+    "fields": [
+     "outcome",
+     "units",
+     "n_specs",
+     "n_dropped",
+     "kendall_w",
+     "top",
+     "top_share",
+     "top_stays",
+     "reversal",
+     "reversal_rate"
+    ],
+    "kind": "class"
+   },
+   "SpecificationCurve": {
+    "fields": [
+     "outcome",
+     "unit",
+     "spec",
+     "value",
+     "labels"
+    ],
+    "kind": "class"
+   },
+   "Spread": {
+    "fields": [
+     "outcome",
+     "units",
+     "n_specs",
+     "n_defined",
+     "minimum",
+     "maximum",
+     "ratio",
+     "q25",
+     "q75",
+     "iqr_ratio",
+     "exceed_share",
+     "threshold",
+     "above"
+    ],
+    "kind": "class"
+   },
+   "VarianceDecomposition": {
+    "fields": [
+     "outcome",
+     "transform",
+     "terms",
+     "share",
+     "r2",
+     "residual",
+     "n",
+     "n_dropped"
+    ],
+    "kind": "class"
+   },
+   "bootstrap": {
+    "kind": "function",
+    "params": [
+     [
+      "result",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "statistic",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "within",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "replicate",
+      "POSITIONAL_OR_KEYWORD",
+      "'unit'"
+     ],
+     [
+      "how",
+      "POSITIONAL_OR_KEYWORD",
+      "'mean'"
+     ],
+     [
+      "n_boot",
+      "POSITIONAL_OR_KEYWORD",
+      "999"
+     ],
+     [
+      "seed",
+      "POSITIONAL_OR_KEYWORD",
+      "0"
+     ]
+    ]
+   },
+   "estimate": {
+    "kind": "function",
+    "params": [
+     [
+      "result",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "outcome",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "name",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "options",
+      "VAR_KEYWORD",
+      null
+     ]
+    ]
+   },
+   "kendall_w": {
+    "kind": "function",
+    "params": [
+     [
+      "matrix",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ]
+    ]
+   },
+   "ranking_stability": {
+    "kind": "function",
+    "params": [
+     [
+      "result",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "outcome",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "unit",
+      "POSITIONAL_OR_KEYWORD",
+      "'unit'"
+     ],
+     [
+      "higher_first",
+      "POSITIONAL_OR_KEYWORD",
+      "True"
+     ]
+    ]
+   },
+   "specification_curve": {
+    "kind": "function",
+    "params": [
+     [
+      "result",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "outcome",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "unit",
+      "POSITIONAL_OR_KEYWORD",
+      "None"
+     ],
+     [
+      "column",
+      "POSITIONAL_OR_KEYWORD",
+      "'unit'"
+     ]
+    ]
+   },
+   "spread": {
+    "kind": "function",
+    "params": [
+     [
+      "result",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "outcome",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "unit",
+      "POSITIONAL_OR_KEYWORD",
+      "'unit'"
+     ],
+     [
+      "threshold",
+      "POSITIONAL_OR_KEYWORD",
+      "None"
+     ],
+     [
+      "above",
+      "POSITIONAL_OR_KEYWORD",
+      "True"
+     ]
+    ]
+   },
+   "variance_decomposition": {
+    "kind": "function",
+    "params": [
+     [
+      "result",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "outcome",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "transform",
+      "POSITIONAL_OR_KEYWORD",
+      "'log'"
+     ],
+     [
+      "interactions",
+      "POSITIONAL_OR_KEYWORD",
+      "True"
+     ],
+     [
+      "unit",
+      "POSITIONAL_OR_KEYWORD",
+      "'unit'"
+     ]
+    ]
+   }
+  },
+  "trajflow.experiments.report": {
+   "ExperimentReport": {
+    "fields": [
+     "header",
+     "undefined",
+     "outcomes",
+     "notes"
+    ],
+    "kind": "class"
+   },
+   "report": {
+    "kind": "function",
+    "params": [
+     [
+      "result",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "outcomes",
+      "POSITIONAL_OR_KEYWORD",
+      "None"
+     ],
+     [
+      "unit",
+      "POSITIONAL_OR_KEYWORD",
+      "'unit'"
+     ],
+     [
+      "threshold",
+      "POSITIONAL_OR_KEYWORD",
+      "None"
+     ],
+     [
+      "transform",
+      "POSITIONAL_OR_KEYWORD",
+      "'log'"
+     ]
+    ]
+   },
+   "report_from_folder": {
+    "kind": "function",
+    "params": [
+     [
+      "folder",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "options",
+      "VAR_KEYWORD",
+      null
+     ]
+    ]
+   }
+  },
+  "trajflow.experiments.run": {
+   "Experiment": {
+    "fields": [
+     "name",
+     "universe",
+     "evaluate",
+     "seed",
+     "frozen",
+     "description"
+    ],
+    "kind": "class"
+   },
+   "ExperimentResult": {
+    "fields": [
+     "universe",
+     "spec",
+     "unit",
+     "labels",
+     "info",
+     "values",
+     "reasons",
+     "record"
+    ],
+    "kind": "class"
+   },
+   "Undefined": {
+    "fields": [
+     "reason"
+    ],
+    "kind": "class"
+   },
+   "UndefinedOutcome": {
+    "kind": "class"
+   },
+   "load_result": {
+    "kind": "function",
+    "params": [
+     [
+      "folder",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ]
+    ]
+   },
+   "resolve": {
+    "kind": "function",
+    "params": [
+     [
+      "target",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ]
+    ]
+   },
+   "run": {
+    "kind": "function",
+    "params": [
+     [
+      "universe",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "units",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "evaluate",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "unit_info",
+      "KEYWORD_ONLY",
+      "None"
+     ],
+     [
+      "specs",
+      "KEYWORD_ONLY",
+      "None"
+     ],
+     [
+      "seed",
+      "KEYWORD_ONLY",
+      "None"
+     ],
+     [
+      "frozen",
+      "KEYWORD_ONLY",
+      "None"
+     ],
+     [
+      "store",
+      "KEYWORD_ONLY",
+      "None"
+     ],
+     [
+      "data",
+      "KEYWORD_ONLY",
+      "None"
+     ],
+     [
+      "progress",
+      "KEYWORD_ONLY",
+      "None"
+     ],
+     [
+      "note",
+      "KEYWORD_ONLY",
+      "''"
+     ]
+    ]
+   },
+   "spec_seed": {
+    "kind": "function",
+    "params": [
+     [
+      "seed",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "spec_id",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "unit",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ]
+    ]
+   }
+  },
+  "trajflow.experiments.universe": {
+   "Dimension": {
+    "fields": [
+     "name",
+     "options",
+     "description",
+     "reference"
+    ],
+    "kind": "class"
+   },
+   "Spec": {
+    "fields": [
+     "labels",
+     "values",
+     "index",
+     "id"
+    ],
+    "kind": "class"
+   },
+   "Universe": {
+    "fields": [
+     "dimensions",
+     "exclude",
+     "name",
+     "description"
+    ],
+    "kind": "class"
+   },
+   "compare": {
+    "kind": "function",
+    "params": [
+     [
+      "universe",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "frozen",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ]
+    ]
+   },
+   "freeze": {
+    "kind": "function",
+    "params": [
+     [
+      "universe",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "path",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "overwrite",
+      "POSITIONAL_OR_KEYWORD",
+      "False"
+     ]
+    ]
+   },
+   "load_universe": {
+    "kind": "function",
+    "params": [
+     [
+      "path",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ]
+    ]
+   }
+  },
   "trajflow.fitting": {
    "APPROACHES": {
     "kind": "tuple"
@@ -17520,6 +18558,16 @@
      ]
     ]
    },
+   "check_estimand": {
+    "kind": "function",
+    "params": [
+     [
+      "estimand",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ]
+    ]
+   },
    "check_fd_model": {
     "kind": "function",
     "params": [
@@ -17732,6 +18780,31 @@
       "params",
       "POSITIONAL_OR_KEYWORD",
       "None"
+     ]
+    ]
+   },
+   "synthetic_experiment": {
+    "kind": "function",
+    "params": [
+     [
+      "n_sites",
+      "POSITIONAL_OR_KEYWORD",
+      "4"
+     ],
+     [
+      "n_recordings",
+      "POSITIONAL_OR_KEYWORD",
+      "3"
+     ],
+     [
+      "noise",
+      "POSITIONAL_OR_KEYWORD",
+      "0.0"
+     ],
+     [
+      "seed",
+      "POSITIONAL_OR_KEYWORD",
+      "0"
      ]
     ]
    },

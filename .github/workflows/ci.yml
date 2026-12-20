@@ -20,6 +20,7 @@ jobs:
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu || echo "torch not installed"
         shell: bash
       - run: ruff check src tests
-      - run: mypy
-        if: matrix.python == '3.10'   # mypy targets 3.10 (pyproject); newer numpy stubs: follow-up
+      # Each job type-checks against its own interpreter and numpy stubs (numpy >= 2.3 stubs
+      # use Python 3.12 syntax and cannot be read as Python 3.10).
+      - run: mypy --python-version ${{ matrix.python }}
       - run: pytest   # data/network tests are excluded by default (no microdata in CI)

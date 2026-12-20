@@ -675,6 +675,101 @@ Evasive capacity by braking: the smallest deceleration that avoids a contact.
 | `required_braking` | function | Smallest constant deceleration (m/s^2) of road user ``who`` that avoids a contact. |
 | `virtual_clock` | function | Virtual clock ``tau(t)`` of a road user braking at ``decel`` from ``speed``. |
 
+## `trajflow.experiments`
+
+Declarative experiments and multiverse analysis on trajflow's components (step G).
+
+| name | kind | summary |
+|---|---|---|
+| `Bootstrap` | class | Bootstrap distribution of a statistic (replicates resampled within groups). |
+| `bootstrap` | function | Resample replicates within each group, aggregate to groups, apply ``statistic``. |
+| `compare` | function | Differences between ``universe`` and a frozen universe (object or YAML file). |
+| `Dimension` | class | One analyst choice and its options. |
+| `ESTIMANDS` | Registry |  |
+| `estimate` | function | Apply the estimand registered as ``name``. |
+| `Experiment` | class | A declarative experiment: universe, evaluation, seed and frozen reference. |
+| `ExperimentReport` | class | Summary of a run. |
+| `ExperimentResult` | class | Long table of a run: one row per specification and unit. |
+| `freeze` | function | Write ``universe`` as YAML with its fingerprint, to be committed before any data run. |
+| `kendall_w` | function | Kendall's coefficient of concordance of the rows (raters) ranking the columns (items). |
+| `load_result` | function | Read a result written by :meth:`ExperimentResult.save`. |
+| `load_universe` | function | Read a universe from a YAML file (a top-level ``universe:`` key is also accepted). |
+| `ranking_stability` | function | E3: Kendall's W, top-unit stability and pairwise reversals over specifications. |
+| `RankingStability` | class | Stability of the unit ranking over specifications (E3). |
+| `report` | function | Report the run and the estimands E2-E4 of each outcome. |
+| `report_from_folder` | function | :func:`report` of a result saved with :meth:`ExperimentResult.save`. |
+| `resolve` | function | Import ``"package.module:attribute"`` (an evaluation named in a YAML experiment). |
+| `run` | function | Evaluate every specification on every unit. |
+| `Spec` | class | One specification: an option label per dimension and the corresponding values. |
+| `spec_seed` | function | Seed of one (specification, unit): independent of run order and resumption. |
+| `specification_curve` | function | Values of one unit (``unit``) or the median over units, sorted over specifications. |
+| `SpecificationCurve` | class | Specifications sorted by their value (data of a specification-curve figure). |
+| `Spread` | class | Spread of an outcome over specifications, per unit (E2). |
+| `spread` | function | E2: spread of ``outcome`` over specifications for each unit (or ``unit`` column). |
+| `Undefined` | class | An outcome that is not defined for this specification and unit, with the reason. |
+| `UndefinedOutcome` | class | Raised by an evaluation when no outcome is defined; the message is the reason. |
+| `Universe` | class | Dimensions with options, minus excluded combinations. |
+| `variance_decomposition` | function | E4: type II variance shares of the dimensions (and ``unit``) and their pairwise interactions. |
+| `VarianceDecomposition` | class | Shares of the variance of (transformed) ``Y`` explained by each choice (E4). |
+
+## `trajflow.experiments.estimands`
+
+Estimands of a multiverse: spread, ranking stability, importance of choices, uncertainty.
+
+| name | kind | summary |
+|---|---|---|
+| `Bootstrap` | class | Bootstrap distribution of a statistic (replicates resampled within groups). |
+| `bootstrap` | function | Resample replicates within each group, aggregate to groups, apply ``statistic``. |
+| `ESTIMANDS` | Registry |  |
+| `estimate` | function | Apply the estimand registered as ``name``. |
+| `kendall_w` | function | Kendall's coefficient of concordance of the rows (raters) ranking the columns (items). |
+| `ranking_stability` | function | E3: Kendall's W, top-unit stability and pairwise reversals over specifications. |
+| `RankingStability` | class | Stability of the unit ranking over specifications (E3). |
+| `specification_curve` | function | Values of one unit (``unit``) or the median over units, sorted over specifications. |
+| `SpecificationCurve` | class | Specifications sorted by their value (data of a specification-curve figure). |
+| `Spread` | class | Spread of an outcome over specifications, per unit (E2). |
+| `spread` | function | E2: spread of ``outcome`` over specifications for each unit (or ``unit`` column). |
+| `variance_decomposition` | function | E4: type II variance shares of the dimensions (and ``unit``) and their pairwise interactions. |
+| `VarianceDecomposition` | class | Shares of the variance of (transformed) ``Y`` explained by each choice (E4). |
+
+## `trajflow.experiments.report`
+
+Reports from experiment results and their run records (dictionary and Markdown).
+
+| name | kind | summary |
+|---|---|---|
+| `ExperimentReport` | class | Summary of a run. |
+| `report` | function | Report the run and the estimands E2-E4 of each outcome. |
+| `report_from_folder` | function | :func:`report` of a result saved with :meth:`ExperimentResult.save`. |
+
+## `trajflow.experiments.run`
+
+Running a universe of specifications over units of data, with resumable storage.
+
+| name | kind | summary |
+|---|---|---|
+| `Experiment` | class | A declarative experiment: universe, evaluation, seed and frozen reference. |
+| `ExperimentResult` | class | Long table of a run: one row per specification and unit. |
+| `load_result` | function | Read a result written by :meth:`ExperimentResult.save`. |
+| `resolve` | function | Import ``"package.module:attribute"`` (an evaluation named in a YAML experiment). |
+| `run` | function | Evaluate every specification on every unit. |
+| `spec_seed` | function | Seed of one (specification, unit): independent of run order and resumption. |
+| `Undefined` | class | An outcome that is not defined for this specification and unit, with the reason. |
+| `UndefinedOutcome` | class | Raised by an evaluation when no outcome is defined; the message is the reason. |
+
+## `trajflow.experiments.universe`
+
+Universes of analysis specifications: dimensions, options, exclusions and freezing.
+
+| name | kind | summary |
+|---|---|---|
+| `compare` | function | Differences between ``universe`` and a frozen universe (object or YAML file). |
+| `Dimension` | class | One analyst choice and its options. |
+| `freeze` | function | Write ``universe`` as YAML with its fingerprint, to be committed before any data run. |
+| `load_universe` | function | Read a universe from a YAML file (a top-level ``universe:`` key is also accepted). |
+| `Spec` | class | One specification: an option label per dimension and the corresponding values. |
+| `Universe` | class | Dimensions with options, minus excluded combinations. |
+
 ## `trajflow.fitting`
 
 Calibration of car-following models: objectives, evaluation budget, optimizers, runner.
@@ -1642,6 +1737,7 @@ Conformance checks for extensions: run them in the test suite of a new component
 | `check_decision_rule` | function | Check a decision-point rule: ``name``, JSON-serialisable ``settings``, and ``times(events)`` returning one float per event (NaN allowed) that is finite for at least one of three synthetic events and never after the crossing. |
 | `check_distribution` | function | Check a distribution class: defaults inside the bounds; ``sample`` deterministic for a seed and inside the support; ``cdf`` non-decreasing in ``[0, 1]`` and followed by 4000 draws (sup distance <= 0.04); with a density, the density integrates to the ``cdf`` increment (within 0.01); :func:`.fit_distribution` on the draws gives a distribution function within 0.03 of the true one; ``describe`` is JSON-serialisable. |
 | `check_energy_model` | function | An energy-model instance has string ``name``, ``quantity``, ``unit`` and ``total_unit``; ``rate(v, a, grade)`` broadcasts speeds ``(4,)`` against accelerations ``(3, 1)`` to floats of shape ``(3, 4)``, accepts a grade, is deterministic, finite at rest and finite and non-decreasing in the acceleration at 15 m/s (-0.5 to 1 m/s^2); :func:`trajflow.energy.energy_profile` over :func:`synthetic_drive_cycle` gives a finite total; ``describe()`` is JSON-serialisable. |
+| `check_estimand` | function | An estimand ``f(result, outcome, **options)`` works on :func:`synthetic_experiment`. |
 | `check_fd_model` | function | Check an FD model class: defaults inside the bounds; on ``(0, 0.95 k_j]`` the speed is finite, non-negative and non-increasing and ``flow = k speed``; ``capacity`` is the maximum of the flow; :func:`.fit_fd` started from the middle of the bounds recovers the defaults from noise-free points (speeds within 1 %); ``describe`` is JSON-serialisable. |
 | `check_gap_estimator` | function | Check a critical-gap estimator: on :func:`synthetic_gaps` (median critical gap 4 s) its ``critical_gap`` is finite and between 2.5 and 6.5 s, and its result can be described. |
 | `check_gap_extractor` | function | Check a gap extractor on trajectories it applies to: ``name`` and JSON ``settings``; ``extract(traj)`` returns :class:`.GapObservations` whose ``describe()`` is JSON-serialisable, with at most one accepted row per subject, the accepted row last, rows only for subjects in its subjects table, statuses from :data:`.STATUSES`, and non-negative sizes and waits where not censored. |
@@ -1657,6 +1753,7 @@ Conformance checks for extensions: run them in the test suite of a new component
 | `synthetic_design` | function | Design with groups ``vehicle`` (unique), ``recording``, ``site``, ``dataset`` and times. |
 | `synthetic_drive_cycle` | function | Stop-and-go cycle of Treiber and Kesting (2025), sec. 23.4.4, pattern 1: over ``length`` m at ``v0``, ``stops`` times cruise, brake at ``decel`` to a stop, wait ``wait`` s and accelerate at ``accel`` back to ``v0``. Returns ``(t, v, a)`` with the exact piecewise constant acceleration; the phase boundaries are sample times. |
 | `synthetic_episodes` | function | Episodes of a follower simulated by ``model`` (default IDM) behind varied leaders. |
+| `synthetic_experiment` | function | Known-answer multiverse: ``Y = base(site) * f(threshold) * g(story) [* noise]``. |
 | `synthetic_fd_points` | function | Points ``(k, V(k) + e)`` of an FD model: ``k`` uniform on ``(0, k_max]`` (default 95 % of the jam density, at most 0.2 veh/m) and normal speed noise ``e`` (sd ``noise``, m/s). |
 | `synthetic_gaps` | function | Gap-acceptance data with known critical gaps. |
 | `synthetic_lane_drop` | function | :func:`synthetic_merge` bent onto a left-hand curve, with a Lanelet2-like map. |

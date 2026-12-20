@@ -30,6 +30,7 @@ __all__ = [
     "check_decision_rule",
     "check_distribution",
     "check_energy_model",
+    "check_estimand",
     "check_fd_model",
     "check_gap_estimator",
     "check_gap_extractor",
@@ -43,6 +44,7 @@ __all__ = [
     "synthetic_choices",
     "synthetic_design",
     "synthetic_drive_cycle",
+    "synthetic_experiment",
     "synthetic_episodes",
     "synthetic_fd_points",
     "synthetic_gaps",
@@ -1192,3 +1194,57 @@ def check_lateral_profile(shape: Any) -> dict[str, Any]:
     _require(abs(r["t_c"] - 0.4) < 0.05 and abs(r["duration"] - 4.5) < 0.05
              and abs(r["width"] - 3.5) < 0.02, f"fit does not recover the profile: {r}")
     return {"name": f.name, "fit": {k: r[k] for k in ("t_c", "duration", "width", "rmse")}}
+
+
+def synthetic_experiment(n_sites: int = 4, n_recordings: int = 3, noise: float = 0.0,
+                         seed: int = 0) -> Any:
+    """Known-answer multiverse: ``Y = base(site) * f(threshold) * g(story) [* noise]``.
+
+    Dimensions ``threshold`` (``1.0``, ``1.5``, ``2.0``, ``3.0``: ``f`` = 1, 2, 4, 8), ``story``
+    (``cv``, ``brake``: ``g`` = 1, 3) and ``smoothing`` (``none``, ``centred``: no effect); the
+    combination ``story=brake, threshold=3.0`` is excluded. Site ``s`` has ``base = 10 (s + 1)``;
+    units are recordings ``s<site>r<k>`` with info columns ``site`` and ``family``. Without
+    noise, on the log scale only ``site``, ``threshold`` and ``story`` explain variance, every
+    specification ranks the sites alike (W = 1) and the last site is always top. With ``noise``,
+    each value is multiplied by ``exp(N(0, noise))`` drawn from the cell seed.
+
+    Returns:
+        :class:`~trajflow.experiments.ExperimentResult`.
+    """
+    from trajflow.experiments import Dimension, Universe, run
+
+    uni = Universe([Dimension("threshold", {"1.0": 1.0, "1.5": 1.5, "2.0": 2.0, "3.0": 3.0}),
+                    Dimension("story", ["cv", "brake"]),
+                    Dimension("smoothing", ["none", "centred"])],
+                   [{"story": ["brake"], "threshold": ["3.0"]}], "synthetic")
+    f = {1.0: 1.0, 1.5: 2.0, 2.0: 4.0, 3.0: 8.0}
+    g = {"cv": 1.0, "brake": 3.0}
+
+    def evaluate(spec: Any, base: float, seed: int | None = None) -> dict[str, float]:
+        y = base * f[spec["threshold"]] * g[spec["story"]]
+        if noise > 0:
+            y *= float(np.exp(np.random.default_rng(seed).normal(0.0, noise)))
+        return {"Y": y}
+
+    units = {f"s{s}r{k}": 10.0 * (s + 1) for s in range(n_sites) for k in range(n_recordings)}
+    info = {u: {"site": f"s{u[1:].split('r')[0]}", "family": "synthetic"} for u in units}
+    return run(uni, units, evaluate, unit_info=info, seed=seed)
+
+
+def check_estimand(estimand: Callable[..., Any]) -> dict[str, Any]:
+    """An estimand ``f(result, outcome, **options)`` works on :func:`synthetic_experiment`.
+
+    It must return an object whose ``describe()`` is JSON-serialisable, be deterministic, accept
+    a result aggregated to sites (``unit="site"`` is not required: the aggregated result has the
+    sites as units) and leave the result unchanged.
+    """
+    res = synthetic_experiment().aggregate("site")
+    before = res.values["Y"].copy()
+    r1 = estimand(res, "Y")
+    _require(hasattr(r1, "describe"), "an estimand must return an object with describe()")
+    d1 = r1.describe()
+    _json(d1, "describe()")
+    _require(json.dumps(estimand(res, "Y").describe(), sort_keys=True, allow_nan=True)
+             == json.dumps(d1, sort_keys=True, allow_nan=True), "estimand is not deterministic")
+    _require(np.array_equal(before, res.values["Y"]), "the estimand changed the result")
+    return {"describe": d1}

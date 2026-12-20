@@ -1,6 +1,10 @@
 # trajflow
 
+![trajflow: from vehicle trajectories to traffic science](figures/readme/banner.svg)
+
 Trajectory-based traffic analysis in Python. It began as continuous surrogate safety indicators for road-user encounters (TTC, Time Advantage, T2 and Time Gap for arbitrary approach angles, computed exactly on a time-time conflict polygon) and now also covers traffic flow measurement, driver behaviour models, their calibration, optimisation and energy. Version 0.2.0. Until 0.2.0rc1 the package was called **pyssms**: `import pyssms` and every `pyssms.<module>` still work (aliases of the trajflow modules), and 0.1.0 stays citable under its DOI.
+
+![Six results computed by trajflow on simulated or synthetic data](figures/readme/gallery.png)
 
 ## Parts
 

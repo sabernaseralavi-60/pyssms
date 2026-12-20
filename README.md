@@ -1,31 +1,111 @@
-# trajflow (formerly pyssms)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/sabernaseralavi-60/pyssms/main/docs/figures/readme/banner.svg" alt="trajflow: from vehicle trajectories to traffic science, in Python" width="100%">
+</p>
 
-![status](https://img.shields.io/badge/status-alpha-orange)
-![python](https://img.shields.io/badge/python-3.10%2B-blue)
-![license](https://img.shields.io/badge/license-BSD--3--Clause-green)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24050397.svg)](https://doi.org/10.5281/zenodo.24050397)
+<p align="center">
+  <a href="https://pypi.org/project/trajflow/"><img src="https://img.shields.io/pypi/v/trajflow?color=0B6E99&label=PyPI" alt="PyPI"></a>
+  <a href="https://github.com/sabernaseralavi-60/pyssms/actions/workflows/ci.yml"><img src="https://github.com/sabernaseralavi-60/pyssms/actions/workflows/ci.yml/badge.svg" alt="tests"></a>
+  <img src="https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-0B6E99" alt="Python 3.10 to 3.13">
+  <img src="https://img.shields.io/badge/platform-Linux%20%7C%20Windows%20%7C%20macOS-0B6E99" alt="platforms">
+  <a href="LICENSE.txt"><img src="https://img.shields.io/badge/license-BSD--3--Clause-2E7D32" alt="BSD-3-Clause"></a>
+  <a href="https://doi.org/10.5281/zenodo.24050397"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24050397.svg" alt="DOI"></a>
+</p>
 
-Trajectory-based traffic analysis in Python: surrogate safety indicators, traffic flow
-measurement, car-following, lane-change and gap-acceptance models, calibration, optimisation and
-energy, with registries for new methods. Its core, and its origin, are continuous surrogate safety
-indicators for road-user encounters: Time-to-Collision (TTC), Time Advantage (TAdv, a predicted
-PET), T2 and Time Gap (TG) as defined by Laureshyn, Svensson and Hydén (2010), for any approach
-angle and any convex body shape, computed exactly on one time-time conflict polygon.
+<p align="center">
+  <b>One Python package for the microscopic analysis of road traffic.</b><br>
+  From raw drone and video trajectories to fundamental diagrams, stop-and-go waves, calibrated driver models,<br>
+  lane-change and gap-acceptance choices, surrogate safety and energy, with every method tested against a known truth.
+</p>
 
-**New name.** Up to 0.2.0rc1 the package was called `pyssms`. From 0.2.0 it is `trajflow`
-(`pip install trajflow`, `import trajflow`). `import trajflow` and `import trajflow.<module>` keep
-working (aliases of the same objects; `pip install pyssms` now installs trajflow), plugins under
-the old entry-point groups are still loaded, and `PYSSMS_DATA_HOME` is still read.
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#quick-tour">Quick tour</a> ·
+  <a href="#whats-inside">What's inside</a> ·
+  <a href="docs/index.md">Documentation</a> ·
+  <a href="docs/api.md">API reference</a> ·
+  <a href="#citing">Cite</a>
+</p>
 
-> **Status.** Version 0.2.0 adds traffic flow, behaviour models, calibration, optimisation and energy to the safety core
-> (see [CHANGELOG.md](CHANGELOG.md) and [docs/api.md](docs/api.md)). Version 0.1.0 (as pyssms) was the initial release. It covers the four indicators of the 2010 framework for
-> constant-velocity prediction of two translating convex bodies (verified against an independent implementation of the
-> paper's Appendix A and a brute-force grid oracle: [docs/equivalence.md](docs/equivalence.md)), the ten car-following
-> measures of the 2025 framework, trajectory readers for SSAM, SUMO, VISSIM, LevelX and NGSIM, and a bank of NGSIM
-> conflict windows. All statistics produced by the tools are descriptive: the indicators are not validated against observed
-> outcomes here. Install with `pip install trajflow`. The accompanying article is in [paper_softwarex/](paper_softwarex/).
+<p align="center">
+  <img src="https://raw.githubusercontent.com/sabernaseralavi-60/pyssms/main/docs/figures/readme/gallery.png" alt="Six results computed by trajflow: stop-and-go waves on a ring road, a fitted fundamental diagram, the string-unstable densities of IDM, a time-time conflict polygon, a critical gap by maximum likelihood and the energy of an electric car" width="100%">
+  <br><sub>Every panel is computed by trajflow on simulated or synthetic data: <code>python tools/readme_figures.py</code>.</sub>
+</p>
 
-## What it does
+## Why trajflow
+
+Trajectory data sets such as highD, exiD or NGSIM record every vehicle several times a second. Turning them into
+traffic science usually means a dozen scripts, each with its own units, coordinate conventions and silent choices.
+trajflow puts the whole chain in one tested package:
+
+* **One data model, many sources.** Readers for highD, inD, rounD, exiD, uniD, NGSIM, SUMO, VISSIM and SSAM give
+  trajectories in SI units with stated conventions; a local catalogue, quality reports and smoothing that never
+  rewrite your data silently; Lanelet2 maps and road coordinates along curved lanes.
+* **Traffic flow, measured.** Virtual detectors, Edie's generalised definitions, cumulative curves, a library of
+  fundamental diagrams with fitting and bootstrap, headway and desired-speed distributions, speed fields by adaptive
+  smoothing, wave speeds, breakdowns, capacity drop and stochastic capacity.
+* **Driver behaviour you can calibrate fairly.** More than a dozen car-following models (IDM, Gipps, Newell, OVM,
+  Wiedemann, Krauss, the Human Driver Model, cellular automata, ...) with equilibrium, stability and simulation tools;
+  global, local and platoon calibration, likelihood, identifiability and recovery studies; equal-budget comparisons of
+  optimisers (scipy, CMA-ES, pymoo, Optuna, Nevergrad, mealpy) with performance profiles; leakage-safe machine learning.
+* **Choices and interactions.** Lane-change detection and lateral profiles, MOBIL, multinomial and nested logit
+  (Biogeme adapters for mixed and latent-class models); gap acceptance at yield lines, ramp merges, lane drops and
+  overtaking, with censoring handled explicitly.
+* **Exact surrogate safety.** TTC, Time Advantage, T2 and Time Gap for any approach angle and any convex shape,
+  computed exactly on one time-time conflict polygon, plus the ten car-following measures, Delta-V and injury risk.
+  This is where the package began (as `pyssms`), and it stays its most thoroughly validated part.
+* **Energy and emissions.** Driving resistance, physics-based fuel with engine maps, battery-electric energy with
+  recuperation, modal and VSP models, CO2.
+* **Built to be trusted and extended.** Over 1,700 tests, many against synthetic data with a known answer, opt-in
+  checks on the real data sets, a frozen public API, run records for every result, and registries with entry points
+  so that your own model, optimiser or estimator plugs in without changing trajflow. Tested on Linux and Windows,
+  Python 3.10 to 3.13.
+
+## Install
+
+```bash
+pip install trajflow                       # numpy and pyyaml only
+pip install "trajflow[fit,ml,optim]"       # scipy, scikit-learn and the optimiser back ends
+pip install "trajflow[choice,plot]"        # Biogeme models, matplotlib
+```
+
+Code written for `pyssms` keeps working: `import pyssms` is an alias of `trajflow`.
+
+## Quick tour
+
+**Stop-and-go waves from a car-following model**
+
+```python
+from trajflow.behavior.car_following import IDM, simulate_ring
+from trajflow.behavior.car_following.analysis import stability_diagram
+
+ring = simulate_ring(IDM, n=40, circumference=1000.0, duration=900, perturbation=1.0, seed=1)
+ring.v[-1].min(), ring.v[-1].max()        # 3.2 and 18.4 m/s: a jam has formed
+stability_diagram(IDM).unstable_ranges()  # [(0.021, 0.133)] veh/m: where disturbances grow
+```
+
+**A fundamental diagram from measurements**
+
+```python
+from trajflow.flow import fit_fd
+from trajflow.testing import synthetic_fd_points
+
+points = synthetic_fd_points("triangular", noise=0.25, seed=1)  # or FDPoints from detectors, Edie grids, ...
+fit = fit_fd(points, "triangular")
+fit.capacity * 3600, fit.critical_density * 1000                # 2006 veh/h at 18.6 veh/km
+```
+
+**A critical gap with censoring**
+
+```python
+from trajflow.behavior.gap_acceptance import MaximumLikelihood
+from trajflow.testing import synthetic_gaps
+
+observations, truth = synthetic_gaps(median=4.0, seed=2)        # or offered_gaps(...) from trajectories
+estimate = MaximumLikelihood().fit(observations)
+estimate.critical_gap, estimate.se                             # 4.03 s (true 4.0), standard error 0.06 s
+```
+
+**Exact surrogate safety indicators**
 
 ```python
 import numpy as np
@@ -33,12 +113,81 @@ from trajflow import indicators_rect
 
 # car 1 at (-20, 0) heading east at 10 m/s; car 2 at (0, -30) heading north at 10 m/s; 4.5 x 1.8 m
 k = indicators_rect(-20, 0, 0, 10, 0, 4.5, 1.8,  0, -30, np.pi / 2, 0, 10, 4.5, 1.8)
-k.state, k.ttc, k.tadv, k.t2, k.tg   # ['B'], [nan], [0.37], [2.685], [2.685]  (crossing course)
+k.state, k.tadv, k.t2   # ['B'], [0.37], [2.685]: a crossing course, 0.37 s from a collision
 ```
 
-All inputs may be arrays of encounters; computation is vectorised.
+All inputs may be arrays; every result has `describe()`, a small dictionary ready for a report.
 
-## Coverage (what exists today)
+## What's inside
+
+| Part | Modules | Guide |
+|---|---|---|
+| Data and preprocessing | `catalog`, `io`, `trajectories`, `quality`, `preprocessing`, `following` | [Trajectory input](docs/io_and_scenarios.md), [Data notes](docs/data_notes.md) |
+| Road context | `maps` (Lanelet2), `context` (road coordinates, lane sets) | [Traffic flow](docs/flow.md) |
+| Traffic flow | `flow` (detectors, Edie, counts, fundamental diagrams, headways, lanes, waves) | [Traffic flow](docs/flow.md) |
+| Car following | `behavior.car_following` (models, analysis, simulation, scenarios) | [Car-following models](docs/car_following.md) |
+| Lane change | `behavior.lane_change` (events, profiles, MOBIL, choice models) | [Lane changing](docs/lane_change.md) |
+| Gap acceptance | `behavior.gap_acceptance` (gaps, sites, merges, overtaking, estimators) | [Gap acceptance](docs/gap_acceptance.md) |
+| Calibration | `fitting` (objectives, approaches, likelihood, identifiability, recovery) | [Calibration](docs/fitting.md) |
+| Optimisation | `optim` (search spaces, adapters, fair comparison, profiles) | [Optimisation](docs/optim.md) |
+| Machine learning | `ml` (tasks, grouped resampling, measures, benchmark, tuning) | [Machine learning](docs/ml.md) |
+| Surrogate safety | `safety` (`timetime`, `ssm1d`, `severity`, `contact`, `escape`, `process`, ...) | [Methods](docs/methods.md), [Validation](docs/validation.md) |
+| Energy | `energy` (fuel, battery-electric, modal and VSP models) | [Energy](docs/energy.md) |
+| Extension | `registry`, `testing`, `summary`, `provenance` | [Extending trajflow](docs/extending.md), [API reference](docs/api.md) |
+
+## Data
+
+trajflow never ships trajectories. Point it at your own copies of the data sets
+(`TRAJFLOW_DATA_HOME`, see `trajflow.catalog.access_guide()`), and it reads them in place. Results that leave your
+machine are aggregates; the few that ship with the package carry the terms of their source data
+([DATA_NOTICE.md](DATA_NOTICE.md)).
+
+## Citing
+
+If trajflow helps your work, please cite it ([CITATION.cff](CITATION.cff)). Version 0.1.0, the surrogate-safety
+release, is archived as [10.5281/zenodo.24050397](https://doi.org/10.5281/zenodo.24050397); each release gets its own
+archive. The accompanying SoftwareX article on the safety core is in [paper_softwarex/](paper_softwarex/).
+
+## Contributing
+
+New models, estimators and data readers are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) and
+[Extending trajflow](docs/extending.md). Development setup:
+
+```bash
+uv venv && uv pip install -e ".[dev]"
+pytest
+python tools/equivalence.py --n 1000000   # writes docs/equivalence.md
+python tools/benchmark.py                 # writes docs/benchmark.md
+```
+
+## Licence
+
+Code: BSD-3-Clause ([LICENSE.txt](LICENSE.txt)).
+
+**Data shipped inside the package** (`src/trajflow/data/`): the windows in `conflict_bank_ngsim.npz` come
+from the FHWA NGSIM trajectories, licensed by the Federal Highway Administration under a modified
+Creative Commons Attribution 2.0 licence (not public domain). Credit FHWA and the Next Generation
+Simulation (NGSIM) program; any reuse of those data is subject to that licence
+(`NGSIM_LICENSE.txt`, `NGSIM_CC-BY-2.0_legalcode.html`); the data are provided as is. Nothing from the
+LevelX data sets (inD, rounD, uniD, exiD, highD) is shipped except aggregated counts and scales
+(`summary_levelx.json`), which are **not** under the BSD licence of the code: they may be used for
+non-commercial purposes only and must cite the data sets (`LEVELX_NOTICE.txt`). See
+[DATA_NOTICE.md](DATA_NOTICE.md) for the terms of every data-derived file.
+
+<details>
+<summary><b>The safety core in detail: every measure and how it was verified</b></summary>
+
+### The idea in one paragraph
+
+Give each road user its own predicted arrival time at the conflict. The pairs of arrival times at which the two bodies overlap
+form a convex polygon `K` (an affine preimage of the Minkowski difference of the bodies).
+Undisturbed motion is the diagonal. TTC is where the diagonal enters `K`; TAdv is the distance
+of `K` from the diagonal (the delay that would produce a collision); T2 and TG are the earliest
+second arrivals. The 32 corner-side combinations of the 2010 appendix become one polygon, and
+parallel paths, standing road users and overlapping bodies need no special cases. See
+[docs/methods.md](docs/methods.md).
+
+### Coverage and validation
 
 | Measure | Module | Status |
 |---|---|---|
@@ -75,35 +224,4 @@ All inputs may be arrays of encounters; computation is vectorised.
 | Plots of the polygon K, the disturbance set D with the signed margin, the indicator profile of an encounter, the hierarchy (needs matplotlib) | `viz` | smoke tests |
 | Statistically scaled margin (beta), collision physics beyond point masses, 2-D versions of the ten car-following measures, native Aimsun input | - | **not implemented** |
 
-## The idea in one paragraph
-
-Give each road user its own predicted arrival time at the conflict. The pairs of arrival times at which the two bodies overlap
-form a convex polygon `K` (an affine preimage of the Minkowski difference of the bodies).
-Undisturbed motion is the diagonal. TTC is where the diagonal enters `K`; TAdv is the distance
-of `K` from the diagonal (the delay that would produce a collision); T2 and TG are the earliest
-second arrivals. The 32 corner-side combinations of the 2010 appendix become one polygon, and
-parallel paths, standing road users and overlapping bodies need no special cases. See
-[docs/methods.md](docs/methods.md).
-
-## Development
-
-```
-uv venv && uv pip install -e ".[dev]"
-pytest
-python tools/equivalence.py --n 1000000   # writes docs/equivalence.md
-python tools/benchmark.py                 # writes docs/benchmark.md
-```
-
-## Citation
-
-See [CITATION.cff](CITATION.cff). License of the code: BSD-3-Clause.
-
-**Data shipped inside the package** (`src/trajflow/data/`): the windows in `conflict_bank_ngsim.npz` come
-from the FHWA NGSIM trajectories, licensed by the Federal Highway Administration under a modified
-Creative Commons Attribution 2.0 licence (not public domain). Credit FHWA and the Next Generation
-Simulation (NGSIM) program; any reuse of those data is subject to that licence
-(`NGSIM_LICENSE.txt`, `NGSIM_CC-BY-2.0_legalcode.html`); the data are provided as is. Nothing from the
-LevelX data sets (inD, rounD, uniD, exiD, highD) is shipped except aggregated counts and scales
-(`summary_levelx.json`), which are **not** under the BSD licence of the code: they may be used for
-non-commercial purposes only and must cite the data sets (`LEVELX_NOTICE.txt`). See
-[DATA_NOTICE.md](DATA_NOTICE.md) for the terms of every data-derived file.
+</details>

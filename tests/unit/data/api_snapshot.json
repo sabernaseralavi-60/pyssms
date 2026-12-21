@@ -6478,6 +6478,29 @@
    }
   },
   "trajflow.experiments": {
+   "Article": {
+    "fields": [
+     "name",
+     "template",
+     "output",
+     "providers",
+     "kind",
+     "max_words",
+     "max_figures",
+     "options"
+    ],
+    "kind": "class"
+   },
+   "ArticleBuild": {
+    "fields": [
+     "text",
+     "facts",
+     "rendered",
+     "check",
+     "files"
+    ],
+    "kind": "class"
+   },
    "Bootstrap": {
     "fields": [
      "estimate",
@@ -6534,6 +6557,30 @@
     ],
     "kind": "class"
    },
+   "Fact": {
+    "fields": [
+     "name",
+     "value",
+     "source",
+     "fmt",
+     "raw"
+    ],
+    "kind": "class"
+   },
+   "Facts": {
+    "kind": "class"
+   },
+   "LimitCheck": {
+    "fields": [
+     "words",
+     "figures",
+     "max_words",
+     "max_figures",
+     "ok",
+     "notes"
+    ],
+    "kind": "class"
+   },
    "RankingStability": {
     "fields": [
      "outcome",
@@ -6546,6 +6593,14 @@
      "top_stays",
      "reversal",
      "reversal_rate"
+    ],
+    "kind": "class"
+   },
+   "Rendered": {
+    "fields": [
+     "text",
+     "used",
+     "unused"
     ],
     "kind": "class"
    },
@@ -6657,6 +6712,31 @@
      ]
     ]
    },
+   "check_limits": {
+    "kind": "function",
+    "params": [
+     [
+      "text",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "max_words",
+      "POSITIONAL_OR_KEYWORD",
+      "None"
+     ],
+     [
+      "max_figures",
+      "POSITIONAL_OR_KEYWORD",
+      "None"
+     ],
+     [
+      "kind",
+      "POSITIONAL_OR_KEYWORD",
+      "'latex'"
+     ]
+    ]
+   },
    "compare": {
     "kind": "function",
     "params": [
@@ -6694,6 +6774,21 @@
       "options",
       "VAR_KEYWORD",
       null
+     ]
+    ]
+   },
+   "figure_count": {
+    "kind": "function",
+    "params": [
+     [
+      "text",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "kind",
+      "POSITIONAL_OR_KEYWORD",
+      "'latex'"
      ]
     ]
    },
@@ -6747,6 +6842,16 @@
      ]
     ]
    },
+   "placeholders": {
+    "kind": "function",
+    "params": [
+     [
+      "template",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ]
+    ]
+   },
    "ranking_stability": {
     "kind": "function",
     "params": [
@@ -6769,6 +6874,26 @@
       "higher_first",
       "POSITIONAL_OR_KEYWORD",
       "True"
+     ]
+    ]
+   },
+   "render": {
+    "kind": "function",
+    "params": [
+     [
+      "template",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "facts",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "kind",
+      "POSITIONAL_OR_KEYWORD",
+      "'latex'"
      ]
     ]
    },
@@ -6989,6 +7114,163 @@
       "unit",
       "POSITIONAL_OR_KEYWORD",
       "'unit'"
+     ]
+    ]
+   },
+   "word_count": {
+    "kind": "function",
+    "params": [
+     [
+      "text",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "kind",
+      "POSITIONAL_OR_KEYWORD",
+      "'latex'"
+     ]
+    ]
+   }
+  },
+  "trajflow.experiments.article": {
+   "Article": {
+    "fields": [
+     "name",
+     "template",
+     "output",
+     "providers",
+     "kind",
+     "max_words",
+     "max_figures",
+     "options"
+    ],
+    "kind": "class"
+   },
+   "ArticleBuild": {
+    "fields": [
+     "text",
+     "facts",
+     "rendered",
+     "check",
+     "files"
+    ],
+    "kind": "class"
+   },
+   "Fact": {
+    "fields": [
+     "name",
+     "value",
+     "source",
+     "fmt",
+     "raw"
+    ],
+    "kind": "class"
+   },
+   "Facts": {
+    "kind": "class"
+   },
+   "LimitCheck": {
+    "fields": [
+     "words",
+     "figures",
+     "max_words",
+     "max_figures",
+     "ok",
+     "notes"
+    ],
+    "kind": "class"
+   },
+   "Rendered": {
+    "fields": [
+     "text",
+     "used",
+     "unused"
+    ],
+    "kind": "class"
+   },
+   "check_limits": {
+    "kind": "function",
+    "params": [
+     [
+      "text",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "max_words",
+      "POSITIONAL_OR_KEYWORD",
+      "None"
+     ],
+     [
+      "max_figures",
+      "POSITIONAL_OR_KEYWORD",
+      "None"
+     ],
+     [
+      "kind",
+      "POSITIONAL_OR_KEYWORD",
+      "'latex'"
+     ]
+    ]
+   },
+   "figure_count": {
+    "kind": "function",
+    "params": [
+     [
+      "text",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "kind",
+      "POSITIONAL_OR_KEYWORD",
+      "'latex'"
+     ]
+    ]
+   },
+   "placeholders": {
+    "kind": "function",
+    "params": [
+     [
+      "template",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ]
+    ]
+   },
+   "render": {
+    "kind": "function",
+    "params": [
+     [
+      "template",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "facts",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "kind",
+      "POSITIONAL_OR_KEYWORD",
+      "'latex'"
+     ]
+    ]
+   },
+   "word_count": {
+    "kind": "function",
+    "params": [
+     [
+      "text",
+      "POSITIONAL_OR_KEYWORD",
+      null
+     ],
+     [
+      "kind",
+      "POSITIONAL_OR_KEYWORD",
+      "'latex'"
      ]
     ]
    }
@@ -20348,5 +20630,5 @@
    0.6666666666666666
   ]
  },
- "trajflow_version": "0.2.0"
+ "trajflow_version": "0.3.0"
 }

@@ -88,6 +88,45 @@ seed: 20261220
 
 `Experiment.from_yaml("experiment.yaml").run(units, unit_info=info, store="runs/p1.jsonl")`.
 
+## Manuscripts (`experiments.article`)
+
+A paper is a configuration of the package, and its numbers come from code. A manuscript
+template holds the prose and placeholders `<<name>>` or `<<name:spec>>` (a Python format
+specification, e.g. `<<share:.1%>>`); each name is a `Fact` with a value and a source (the
+function, file, run record or article it came from).
+
+| Object | What it does |
+|---|---|
+| `Fact(name, value, source, fmt, raw)` | one JSON value; default text: integers with thousands separators, floats with three significant digits; `raw` skips escaping (URLs, LaTeX) |
+| `Facts` | ordered, unique names, `add`, `update`, `save`/`load` (`facts.json`) |
+| `render(template, facts, kind)` | replaces placeholders, escapes LaTeX special characters (`kind="latex"`); refuses placeholders without a fact (all are listed) and reports unused facts |
+| `word_count`, `figure_count`, `check_limits` | journal limits; left out: regions between `% wordcount: off` and `% wordcount: on` (`<!-- -->` in Markdown, e.g. metadata tables), comments, bibliography, title, authors, addresses, labels, citations, URLs; a formula counts as one word |
+| `Article` (YAML) | template, output, fact providers `"module:function"` (options passed by name), limits; `build()` writes the manuscript, `facts.json` and `check.json` |
+
+```yaml
+name: softwarex-update
+template: manuscript.tex.in
+output: manuscript.tex
+kind: latex
+max_words: 4000
+max_figures: 6
+providers: [swx_update_facts:package_facts, swx_update_facts:example_facts]
+options: {version: "0.3.0", seed: 20261220}
+```
+
+`python tools/build_article.py papers/softwarex_update/article.yaml` puts the configuration's
+folder on `sys.path`, builds and exits with 1 when a limit is exceeded. Example:
+`papers/softwarex_update` (SoftwareX Software Update; its illustrative multiverse runs on
+synthetic drivers).
+
+## Studies (`studies/`)
+
+A study is a configuration like a paper: a frozen `universe.yaml`, an `experiment.yaml` naming
+the evaluation (`module:function` in the study folder) and a script that runs the cells into a
+resumable store and writes the report. Freeze and commit the universe before the first data run;
+keep per-unit cells of restricted data outside git and commit only aggregates.
+`studies/p1_highd_ssm1d` is the first (car-following measures on highD).
+
 ## What it does not do
 
 No plotting (figures come from the tables), no parallel execution yet (cells are independent:

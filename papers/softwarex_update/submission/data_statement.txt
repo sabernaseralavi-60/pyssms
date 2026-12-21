@@ -1,0 +1,9 @@
+Data statement
+
+The software, the analysis scripts of the article and their aggregate results are openly available
+in the GitHub repository given in the code metadata (C2, C3) and archived on Zenodo
+(https://doi.org/10.5281/zenodo.24050396). NGSIM trajectories are public
+(https://doi.org/10.21949/1504477). The highD, inD, rounD, uniD and exiD trajectories are
+distributed by their providers under licence for non-commercial research and cannot be
+redistributed by the authors; they can be requested from the providers (levelxdata.com), and the
+scripts reproduce every reported aggregate from them.

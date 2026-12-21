@@ -1,0 +1,23 @@
+name: swx-update-calibration
+description: ''
+dimensions:
+- name: model
+  options:
+    idm: idm
+    gipps: gipps
+    ovm: ovm
+  description: ''
+  reference: Treiber and Kesting 2025, ch. 11
+- name: measure
+  options:
+    gap: gap
+    speed: speed
+  description: ''
+  reference: Punzo and Montanino 2016
+- name: optimizer
+  options:
+    nelder-mead: nelder-mead
+    differential-evolution: differential-evolution
+  description: ''
+  reference: ''
+exclude: []

@@ -7,12 +7,12 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pyssms"
-version = "0.2.0"
+version = "0.3.0"
 description = "Former name of trajflow: installs trajflow and keeps `import pyssms` working."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "BSD-3-Clause" }
-dependencies = ["trajflow==0.2.0"]
+dependencies = ["trajflow==0.3.0"]
 classifiers = [
     "Development Status :: 7 - Inactive",
     "License :: OSI Approved :: BSD License",

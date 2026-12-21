@@ -11,11 +11,26 @@ over the specifications. A paper is a configuration of such experiments.
 * :mod:`trajflow.experiments.estimands`: :func:`spread`, :func:`ranking_stability`,
   :func:`variance_decomposition`, :func:`specification_curve`, :func:`bootstrap`;
   registry :data:`ESTIMANDS`;
-* :mod:`trajflow.experiments.report`: :func:`report` (dictionary and Markdown).
+* :mod:`trajflow.experiments.report`: :func:`report` (dictionary and Markdown);
+* :mod:`trajflow.experiments.article`: manuscripts as configurations (:class:`Facts`,
+  :func:`render`, :func:`check_limits`, :class:`Article`).
 
 Guide: ``docs/experiments.md``.
 """
 
+from trajflow.experiments.article import (
+    Article,
+    ArticleBuild,
+    Fact,
+    Facts,
+    LimitCheck,
+    Rendered,
+    check_limits,
+    figure_count,
+    placeholders,
+    render,
+    word_count,
+)
 from trajflow.experiments.estimands import (
     ESTIMANDS,
     Bootstrap,
@@ -53,12 +68,18 @@ from trajflow.experiments.universe import (
 
 __all__ = [
     "ESTIMANDS",
+    "Article",
+    "ArticleBuild",
     "Bootstrap",
     "Dimension",
     "Experiment",
     "ExperimentReport",
     "ExperimentResult",
+    "Fact",
+    "Facts",
+    "LimitCheck",
     "RankingStability",
+    "Rendered",
     "Spec",
     "SpecificationCurve",
     "Spread",
@@ -67,13 +88,17 @@ __all__ = [
     "Universe",
     "VarianceDecomposition",
     "bootstrap",
+    "check_limits",
     "compare",
     "estimate",
+    "figure_count",
     "freeze",
     "kendall_w",
     "load_result",
     "load_universe",
+    "placeholders",
     "ranking_stability",
+    "render",
     "report",
     "report_from_folder",
     "resolve",
@@ -82,4 +107,5 @@ __all__ = [
     "specification_curve",
     "spread",
     "variance_decomposition",
+    "word_count",
 ]

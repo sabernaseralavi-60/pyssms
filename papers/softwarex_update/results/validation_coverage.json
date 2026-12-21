@@ -1,0 +1,7 @@
+{
+ "statements": 15934,
+ "missed": 786,
+ "coverage": 0.9506715200200828,
+ "scope": "unit tests, src/trajflow, coverage.py statement coverage",
+ "date": "2026-12-21"
+}

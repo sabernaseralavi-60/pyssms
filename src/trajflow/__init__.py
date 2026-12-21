@@ -14,7 +14,7 @@ from trajflow.severity import delta_v, extended_delta_v
 from trajflow.stories import Story, first_contact, profile
 from trajflow.timetime import Indicators, conflict_polygon, indicators, indicators_rect
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 __all__ = [
     "DisturbanceSet",
     "Indicators",

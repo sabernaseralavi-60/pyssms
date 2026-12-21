@@ -9,7 +9,9 @@ Besides ``"grid"`` and ``"random"``, ``search`` may name any optimizer of
 :data:`trajflow.optim.OPTIMIZERS` (``"optuna-tpe"``, ``"cma-es"``, ``"pymoo-ga"``, a plugin, ...):
 ``params`` is then a :class:`trajflow.optim.SearchSpace` (or a list of its dimensions), ``n_iter``
 the evaluation budget and ``seed`` the run's seed. Each evaluation is the mean inner-fold value
-of the measure, computed on exactly the same inner folds as the scikit-learn searches.
+of the measure, computed on exactly the same inner folds as the scikit-learn searches. With a
+``SearchSpace``, ``"random"`` is the optim random search (uniform on the space), so that it can be
+compared with the other optimizers on the same budget.
 """
 
 from __future__ import annotations
@@ -94,7 +96,10 @@ class Tuner:
                              f"trajflow.optim.OPTIMIZERS")  # fmt: skip
         sign = -1.0 if m.minimize else 1.0
         splits = self.inner.instantiate(task)
-        if self.search not in SEARCHES:
+        from trajflow.optim import SearchSpace
+
+        if self.search not in SEARCHES or isinstance(self.params, SearchSpace):
+            # a SearchSpace always goes to trajflow.optim ("random" is then its random search)
             return self._fit_optim(task, m, sign, splits)
 
         def scorer(est: Any, X: Any, y: Any) -> float:

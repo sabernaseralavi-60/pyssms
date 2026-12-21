@@ -149,7 +149,7 @@ machine are aggregates; the few that ship with the package carry the terms of th
 If trajflow helps your work, please cite the article on its safety core and, for the version you used, the software
 archive ([CITATION.cff](CITATION.cff)):
 
-> Naseralavi, S. S., & Mazaheri, A. (2026). pyssms: one Python package for two-dimensional time-to-collision
+> Naseralavi, S., & Mazaheri, A. (2026). pyssms: one Python package for two-dimensional time-to-collision
 > indicators and car-following surrogate safety measures. *SoftwareX*, 36, 103288.
 > [doi:10.1016/j.softx.2026.103288](https://doi.org/10.1016/j.softx.2026.103288)
 

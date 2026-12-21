@@ -1,0 +1,404 @@
+%% SoftwareX "Software update" article. Template rendered by tools/build_article.py:
+%% every placeholder is a fact computed by the fact providers (sources in facts.json).
+%% Do not edit manuscript.tex by hand; edit this file and rebuild.
+\documentclass[preprint,12pt,a4paper]{elsarticle}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\lstset{language=Python, basicstyle=\ttfamily\scriptsize, columns=fullflexible,
+  keywordstyle=\color[HTML]{0072B2}, commentstyle=\color[HTML]{5E5E5E}\itshape,
+  stringstyle=\color[HTML]{B07800}, frame=lines, framesep=3pt, xleftmargin=3pt,
+  aboveskip=6pt, belowskip=4pt, showstringspaces=false}
+\journal{SoftwareX}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Version <<version>> -- pyssms (renamed trajflow): one Python package for two-dimensional time-to-collision indicators and car-following surrogate safety measures\tnoteref{t1}}
+\tnotetext[t1]{Refers to: S. Naseralavi, A. Mazaheri, pyssms: one Python package for two-dimensional time-to-collision indicators and car-following surrogate safety measures, SoftwareX 36 (2026) 103288. DOI of original article: \url{https://doi.org/<<orig_doi>>}.}
+
+\author[affa]{Seyedsaber Naseralavi\corref{cor1}}
+\ead{saber\_naseralavi@uk.ac.ir}
+\author[affb]{Akram Mazaheri}
+\cortext[cor1]{Corresponding author}
+\address[affa]{Department of Civil Engineering, Shahid Bahonar University of Kerman, Kerman 7616914111, Iran}
+\address[affb]{Department of Civil and Environmental Engineering, Tarbiat Modares University, Tehran 1411944961, Iran}
+
+\begin{abstract}
+pyssms computed two-dimensional time-to-collision indicators and car-following surrogate safety measures from road-user trajectories. Version <<version>>, renamed trajflow, extends it into one tested framework that carries a trajectory study from raw data to auditable evidence: data catalogue and quality checks, traffic-flow measurement built on textbook definitions, <<n_cf_models>> car-following models with stability analysis, lane-change, gap-acceptance and energy models, calibration with <<n_optimizers>> interchangeable optimizers, leakage-checked machine learning, frozen multiverse experiments, and run records that tie every number to its code, data and settings. Six examples on NGSIM and LevelX drone data show what the integration enables. The congestion-wave speed from a reconstructed speed field and from Newell's shifts agrees ($<<wave_lo>>$ to $<<wave_hi>>$ km/h) and is robust to the smoothing kernel, while a fitted fundamental diagram gives $<<tri_w>>$ km/h. In driver-by-driver calibration, drivers explain <<cf_var_driver>> of the variance of validation error and the choice among seven models almost none. Optimizer rankings change with the calibration problem. The traffic state ranks the risk of a critical time to collision in the next minute (AUC <<ml_auc_rec_tuned>>), but its probabilistic skill is small and weakens at unseen sites. At intersections, roundabouts and ramps, <<td_ind_share>> to <<td_exid_share>> of vehicle pairs with overlapping paths never have a defined time to collision, yet many pass within a second of each other. A ranking of sites by conflict share depends mainly on the chosen indicator (Kendall's $W = <<mv_w>>$). Every number in this article is a fact computed by the package from a run record.
+\end{abstract}
+
+\begin{keyword}
+traffic flow theory \sep car following \sep calibration \sep surrogate safety measures \sep reproducibility \sep multiverse analysis \sep Python
+\end{keyword}
+
+\end{frontmatter}
+
+% wordcount: off
+\section*{Metadata}
+
+% wordcount: off
+\begin{table}[!h]
+\centering\footnotesize
+% wordcount: on
+\caption{Code metadata (mandatory)}
+% wordcount: off
+\begin{tabular}{|l|p{6.5cm}|p{6.5cm}|}
+\hline
+\textbf{Nr.} & \textbf{Code metadata description} & \textbf{Please fill in this column} \\
+\hline
+C1 & Current code version & v<<version>> \\
+\hline
+C2 & Permanent link to code/repository used for this code version & \url{<<release_url>>} \\
+\hline
+C3 & Permanent link to Reproducible Capsule & \url{<<repro_url>>} (scripts and aggregate results of this article) \\
+\hline
+C4 & Legal Code License & BSD 3-Clause License \\
+\hline
+C5 & Code versioning system used & git \\
+\hline
+C6 & Software code languages, tools, and services used & Python; <<core_dependencies>>; optional extras: <<extras>> \\
+\hline
+C7 & Compilation requirements, operating environments \& dependencies & Python <<python_min>> or newer; continuous integration on <<ci_os>> with Python <<ci_python>> \\
+\hline
+C8 & If available Link to developer documentation/manual & \url{<<docs_url>>} \\
+\hline
+C9 & Support email for questions & saber\_naseralavi@uk.ac.ir \\
+\hline
+\end{tabular}
+\end{table}
+% wordcount: on
+
+\section{Description of the software update}
+
+\subsection{From an indicator to an auditable chain of evidence}
+
+Version <<orig_version>> of pyssms \cite{orig} computed time to collision (TTC), time advantage (TAdv), T2 and time gap exactly on a two-dimensional time--time conflict polygon \cite{laureshyn2010}, and <<orig_ssm1d>> car-following measures from the motion stories they assume. A surrogate safety number, however, is the end of a chain: trajectories are read and checked, the traffic state is measured, behaviour is modelled and calibrated, an optimizer and a validation design are chosen, and the result is reported. Each link is usually coded anew, often in a different tool, and the choices along the way are rarely recorded, so a published number cannot be traced back or varied. Existing open tools cover single links well (Table~\ref{tab:compare}): FollowNet standardises car-following events and benchmarks models on them \cite{follownet}, MovSim simulates textbook car-following, lane-change and fuel models \cite{movsim}, trajdata unifies access to trajectory datasets for motion forecasting \cite{trajdata}, and SSAM extracts conflicts from simulator output \cite{ssam}. Version <<version>> contributes the chain itself: one framework, grounded in traffic-flow theory, in which every analyst choice is an explicit option, every result carries a record of how it was obtained, and the effect of the choices can be measured. Because the package is no longer limited to safety measures it is now called trajflow \cite{zenodo}; the name pyssms remains an alias, so code written for version <<orig_version>> runs unchanged.
+
+% wordcount: off
+\begin{table}[!t]
+\centering\footnotesize
+% wordcount: on
+\caption{Scope of related open tools as stated in their own documentation (``--'': not described there, which does not mean impossible).}
+\label{tab:compare}
+% wordcount: off
+\begin{tabular}{@{}p{2.1cm}p{2.6cm}p{1.9cm}p{1.6cm}p{1.8cm}p{1.9cm}p{1.6cm}@{}}
+\toprule
+Tool & Documented purpose & Observed trajectories & Flow theory & Behaviour models and calibration & Safety measures & Analyst choices and provenance \\
+\midrule
+FollowNet \cite{follownet} & Car-following benchmark & Five datasets, car-following events & -- & Baselines, standard metrics & -- & -- \\
+MovSim \cite{movsim} & Microscopic simulator & -- (simulated) & Detector and field output & Textbook models, MOBIL, fuel & -- & -- \\
+trajdata \cite{trajdata} & Dataset interface & Many datasets & -- & -- & -- & -- \\
+SSAM \cite{ssam} & Conflict analysis & -- (simulated) & -- & -- & TTC, PET and others & -- \\
+trajflow <<version>> & Trajectory analysis framework & LevelX, NGSIM & Edie, FD, waves, headways & 13 models, 16 optimizers, ML & 2-D polygon, 10 car-following & Universes, run records, facts \\
+\bottomrule
+\end{tabular}
+\end{table}
+% wordcount: on
+
+\subsection{Architecture grounded in traffic-flow theory}
+
+Fig.~\ref{fig:overview} shows the five stages and Table~\ref{tab:theory} the theory behind them. The measurement layer implements textbook definitions rather than ad hoc rules: Edie's generalised flow, density and speed on any region of the time--space plane \cite{edie1963,daganzo1997,ni2026}, virtual detectors and cumulative counts \cite{daganzo1997,treiber2025}, headway models with an empty zone \cite{hoogendoorn}, quantile fundamental diagrams \cite{ni2026}, adaptive smoothing of speed fields \cite{treiber2025}, Newell's shifts \cite{newell2002}, capacity drop and hysteresis \cite{hoogendoorn}. The model layer holds <<n_cf_models>> car-following models behind one interface, from Gipps \cite{gipps1981}, the optimal velocity model \cite{bando1995} and the Intelligent Driver Model (IDM) \cite{treiber2000} to the human driver model \cite{treiber2006}, each with equilibrium, linear and string stability analysis \cite{treiber2025,wilson2011}; lane changes with MOBIL \cite{kesting2007} and <<n_choice_models>> discrete-choice models; gap acceptance; and <<n_energy_models>> fuel and battery models. Every result states its units and counts undefined values with a reason instead of dropping them.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{Figure_1.pdf}
+\caption{Stages of trajflow <<version>>. Modules of each stage and the textbook chapters they implement (T\&K: Treiber and Kesting \cite{treiber2025}; Daganzo \cite{daganzo1997}; Hoogendoorn \cite{hoogendoorn}; Ni \cite{ni2026}). Counts are read from the package's registries.}
+\label{fig:overview}
+\end{figure}
+
+% wordcount: off
+\begin{table}[!t]
+\centering\footnotesize
+% wordcount: on
+\caption{Where the methods come from: chapters cited in the code's documentation, checked against the books' contents.}
+\label{tab:theory}
+% wordcount: off
+\begin{tabular}{@{}p{4.2cm}p{5.1cm}p{4.2cm}@{}}
+\toprule
+Module & Method & Source (chapter or section) \\
+\midrule
+\texttt{flow.edie} & Generalised flow, density, speed; moving observer & Daganzo 4; Ni 2--3; T\&K 2 \\
+\texttt{flow.detectors} & Single-vehicle data, occupancy, Poisson intervals & T\&K 5; Daganzo 6 \\
+\texttt{flow.counts} & Cumulative and oblique curves, trip times & Daganzo 2; Hoogendoorn 2 \\
+\texttt{flow.headways} & Cowan M3, Branston, Buckley; desired speeds & Hoogendoorn 3 \\
+\texttt{flow.fd} & Eight FD models, quantile (stochastic) FD & Ni 26; Hoogendoorn 4 \\
+\texttt{flow.waves} & Adaptive smoothing, wave speed, capacity drop & T\&K 6.2, 9; Hoogendoorn 5.2, 6.8--6.9 \\
+\texttt{behavior.car\_following} & Thirteen models, equilibrium, string stability & T\&K 11--13, 16 \\
+\texttt{behavior.lane\_change} & MOBIL, MNL, nested, mixed, latent-class logit & T\&K 15 \\
+\texttt{behavior.gap\_acceptance} & Critical gaps with censoring, Raff, logit & Hoogendoorn 12 \\
+\texttt{fitting}, \texttt{optim} & Global, local, platoon calibration; profiles & T\&K 17 \\
+\texttt{energy} & Resistance, fuel, battery and modal models & T\&K 23 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% wordcount: on
+
+\subsection{Extensibility, provenance and reproducibility}
+
+Each extensible kind of component has a registry; the <<n_registries>> registries hold <<n_builtin_entries>> built-in methods, registered exactly as user code is. A new model, optimizer, estimator, measure or estimand is added by registering an object or through an entry point of another package; its structure is checked on registration, and a conformance test in \texttt{trajflow.testing} runs it on synthetic data with a known answer. The <<n_optimizers>> optimizer adapters (SciPy \cite{scipy2020}, CMA-ES \cite{hansen2001}, pymoo \cite{pymoo2020}, Optuna \cite{optuna2019}, Nevergrad \cite{nevergrad}, mealpy) share one problem definition, so every calibration and every hyperparameter search can use any of them with the same budget, seeds and start points. The machine-learning layer wraps scikit-learn \cite{sklearn2011} with resampling by vehicle, recording or site and refuses folds that leak a group \cite{roberts2017}. Analyses can be declared as universes of analyst choices, frozen with a fingerprint before any data are seen, and run with one seed per cell \cite{steegen2016}. Every fit and run returns a record of package versions, platform, data identifiers, settings and seeds, and manuscripts are configurations too: this article is rendered from a template whose placeholders are named facts, each stored with its source (Listing~\ref{lst:record}). A number in the text can thus be followed back to the run that produced it. Listing~\ref{lst:chain} shows the chain in code.
+
+% wordcount: off
+\begin{lstlisting}[caption={The stages in a few calls (abridged; grids, episodes, problems and tasks are defined in the article's analysis scripts).}, label=lst:chain]
+tr = catalog.recording("NGSIM", "US-101/0805am-0820am").read(
+    extra_columns=("lane_id", "leader_id"), coordinates="local")
+obs = SpeedObservations.from_grid(edie_grid(tr, t_edges, s_edges, road=rc))
+c = wave_speed(adaptive_smoothing(obs, t, s, sigma=30.0, tau=5.0), "shear").speed
+ep = episode_data(following_pairs(tr), episode)
+fit = calibrate(get_model("idm"), [ep], optimizer="nevergrad", budget=1000)
+stable = linear_stability("idm", 8.0, fit.best.best_params).string_stable
+bm = optim.benchmark(problems, ["nevergrad", "cma-es", "l-bfgs-b"], budget=400,
+                     seeds=range(5))
+tuned = Tuner(HistGradientBoostingClassifier(), space, GroupCV("recording", 3),
+              "logloss", search="optuna-tpe", n_iter=30)
+res = ml.benchmark(task, {"boosting": tuned}, LeaveOneGroupOut("site"),
+                   measures=["auc", average_precision, brier])  # user-defined measures
+result = Experiment.from_yaml("experiment.yaml").run(units, store="cells.jsonl")
+\end{lstlisting}
+
+\begin{lstlisting}[language={}, caption={Provenance: an abridged run record of the multiverse of Section 2.6 and one entry of this article's facts file.}, label=lst:record]
+record: {trajflow: "<<rec_trajflow>>", python: "<<rec_python>>", platform: "Linux-6.8...x86_64",
+  packages: {numpy: "<<rec_numpy>>", scipy: "<<rec_scipy>>", ...}, created_utc: "<<rec_created>>",
+  config: {evaluate: "p1_highd:evaluate", fingerprint: "<<rec_fingerprint>>...",
+           freeze: {post_hoc: false}, seeding: null},
+  data: {dataset: "highD-dataset-v1.0", input: "runs_local/ssm1d/highD (version 1)"}}
+fact: {name: "mv_w", value: 0.148, source: "studies/p1_highd_ssm1d/results/report.json"}
+\end{lstlisting}
+% wordcount: on
+
+\subsection{Validation and performance}
+
+Table~\ref{tab:validation} sorts the <<tests_functions>> test functions (<<n_collected_tests>> test cases after parametrisation) by what they establish. Most compare results with known answers on synthetic data, such as Edie's quantities on exact periodic platoons, the recovery of fundamental-diagram and headway parameters, or upstream waves on a simulated ring; conformance tests run every registered method through the same checks; cross-implementation tests compare with independent libraries, for example the discrete-choice estimates with Biogeme; integration tests run complete experiments and this article's build. Statement coverage of the unit tests is <<coverage>>. On a <<perf_cpus>>-core virtual machine, a highD recording of <<perf_read_rows>> rows is read in <<perf_read_s>> s, its follower--leader pairs found in <<perf_pairs_s>> s and its Edie grid computed in <<perf_edie_s>> s; the polygon indicators of <<perf_poly_n>> encounters take <<perf_poly_s>> s; one IDM simulation of <<perf_idm_steps>> steps takes <<perf_idm_ms>> ms; and an adaptive-smoothing field from <<perf_asm_rows>> NGSIM rows takes <<perf_asm_s>> s, with a peak memory of <<perf_rss>> MB.
+
+% wordcount: off
+\begin{table}[!t]
+\centering\footnotesize
+% wordcount: on
+\caption{Validation matrix: test functions by kind (classified from the test code). Statement coverage of the unit tests: <<coverage>> of <<coverage_statements>> statements.}
+\label{tab:validation}
+% wordcount: off
+\begin{tabular}{@{}p{3.4cm}p{8.1cm}r@{}}
+\toprule
+Kind of test & What it establishes & Test functions \\
+\midrule
+Known answer & Analytic or exactly constructed results on synthetic data & <<tests_known>> \\
+Conformance & Every registered method passes the same structural and numerical checks & <<tests_conformance>> \\
+Cross-implementation & Agreement with independent libraries (Biogeme, SciPy, statsmodels, scikit-learn) & <<tests_cross>> \\
+Integration & Experiments, studies and the article build run end to end & <<tests_integration>> \\
+API and portability & Public names frozen by a snapshot; Windows paths and encodings; repository hygiene & <<tests_api>> \\
+Real data (opt-in) & Readers and pipelines on highD and NGSIM, aggregates only & <<tests_real>> \\
+\bottomrule
+\end{tabular}
+\end{table}
+% wordcount: on
+
+\section{Illustrative examples: from stop-and-go waves to safety evidence}
+
+Stop-and-go waves are the signature of congested freeways and a source of rear-end conflicts. We follow them from measurement to safety through six questions, each answered with the package on real trajectories: the six freeway periods of NGSIM US-101 and I-80 (public, 10 Hz) \cite{ngsim}, the <<mv_recordings>> highD recordings from six German motorway sites (25 Hz) \cite{highd2018}, and, for the two-dimensional core, the inD, rounD, uniD and exiD recordings \cite{ind2020,round2020,unid,exid2022}. Only aggregates of the LevelX data are reported.
+
+\subsection{How fast do stop-and-go waves travel?}
+
+Kinematic-wave theory predicts that disturbances in congestion travel upstream at a speed set by the congested branch of the fundamental diagram \cite{daganzo1997,treiber2025}. The package measures that speed in three ways (Fig.~\ref{fig:macro}, Table~\ref{tab:waves}). Two of them share the speed field reconstructed by adaptive smoothing: cross-correlation and shear estimators give $<<wave_xc_lo>>$ to $<<wave_xc_hi>>$ km/h in the five fully congested periods, and a universe of nine smoothing kernels ($\sigma$ 15--60 m, $\tau$ 2.5--10 s) moves them by at most <<asm_sens_range>> km/h. The third is independent of the field: Newell's shifts \cite{newell2002} of <<n_newell>> congested follower--leader episodes give medians of $<<wave_nw_lo>>$ to $<<wave_nw_hi>>$ km/h. The triangular diagram fitted to <<fd_points>> per-lane Edie cells is slower, $<<tri_w>>$ km/h (95\,\% bootstrap interval $<<tri_w_lo>>$ to $<<tri_w_hi>>$), and its capacity is <<tri_cap>> veh/h/lane. The fit describes the centre of a scatter that mixes transitions with stationary states; its 90\,\% quantile curve, which follows the upper edge of the congested branch, gives $<<tri_w_q90>>$ km/h, close to the direct estimates. In the period when congestion forms, the cross-correlation estimate ranges from $<<asm_onset_lo>>$ to $<<asm_onset_hi>>$ km/h across kernels, so the period is flagged rather than averaged. Of the eight diagrams, <<fd_best>> fits best and <<fd_worst>> worst (Table~\ref{tab:fd}).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{Figure_2.pdf}
+\caption{Measuring the wave. (a) Speed field of NGSIM US-101, 8:05--8:20, by adaptive smoothing ($\sigma$ = 30 m, $\tau$ = 5 s); the dashed line has the cross-correlation wave speed. (b) Per-lane Edie cells (30 s, about 150 m) of six periods with triangular quantile fits (10, 50, 90\,\%) and two classical diagrams. (c) Wave speed per period: cross-correlation (bar: range over nine smoothing kernels), shear, and Newell's shifts (median, interquartile range over episodes); the band is the 95\,\% bootstrap interval of the triangular diagram.}
+\label{fig:macro}
+\end{figure}
+
+\subsection{Which calibrated drivers amplify disturbances?}
+
+Waves grow when followers amplify the speed changes of their leaders, that is, when the platoon is string unstable \cite{treiber2025,wilson2011}. Seven models were calibrated driver by driver on <<cf_drivers>> congested NGSIM episodes: global simulation against the observed leader, gap RMSE as objective \cite{punzo2016,kesting2008}, <<cf_budget>> evaluations each, desired speed fixed because congestion does not identify it, the first two thirds of each episode for calibration and the last third for validation (Fig.~\ref{fig:cf}, Table~\ref{tab:cf}). A two-way decomposition of the log validation error attributes <<cf_var_driver>> of its variance to the driver and <<cf_var_model>>\,\% to the model ($p = <<cf_var_model_p>>$); in calibration the model matters more (<<cf_var_model_cal>>), because flexible models fit noise that does not carry over. The calibrated parameters then feed the linear stability analysis. At 8 m/s the calibrated IDM is string unstable for <<cf_unstable_idm>> of drivers (bootstrap 95\,\% interval <<cf_unstable_idm_lo>>--<<cf_unstable_idm_hi>>) and Gipps for <<cf_unstable_gipps>> (<<cf_unstable_gipps_lo>>--<<cf_unstable_gipps_hi>>). Instability is a property of a calibrated model at an equilibrium, not an observed trait; read as such, a sizeable part of the population is described by unstable dynamics, as the observed waves require. Newell's model is a delay map without an acceleration form and is not covered by this analysis.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{Figure_3.pdf}
+\caption{Calibrated drivers. (a) Gap RMSE of seven models on <<cf_drivers>> NGSIM drivers, calibration on the first two thirds and validation on the last third of each episode (boxes: quartiles; whiskers: 5--95\,\%). (b) Calibrated IDM time gap and acceleration per driver, by linear string stability at 8 m/s. (c) Share of drivers whose calibrated model is string unstable, against the equilibrium speed; bands: bootstrap 95\,\% intervals for IDM and Gipps.}
+\label{fig:cf}
+\end{figure}
+
+\subsection{Does the choice of optimizer change the answer?}
+
+Calibration studies usually report one optimizer. Here <<opt_n>> optimizers ran with the same budget of <<opt_budget>> evaluations, the same <<opt_seeds>> seeds and the same start points on three problem sets: IDM and Gipps calibrations of twelve drivers, and twelve IDM problems with a known optimum, generated by simulating each driver's calibrated IDM behind the observed leader (Fig.~\ref{fig:opt}, Table~\ref{tab:opt}). The other five registered optimizers were left out because they duplicate an included method (SciPy's and pymoo's differential evolution, CMA-ES through Optuna), are multi-objective, or cost too much per trial for this budget (Gaussian-process search). Convergence is judged by the test of Mor\'e and Wild with $\tau = <<opt_tau>>$ \cite{more2009}, with performance and data profiles \cite{dolan2002}, Friedman ranks with drivers as blocks \cite{friedman1937} and Holm-corrected pairwise tests \cite{holm1979}. Ranks depend on the problem. On the smooth IDM objective the gradient-based L-BFGS-B ranks best on real data (<<opt_ri_lbfgs>>) and with a known optimum (<<opt_rs_lbfgs>>, median parameter error <<opt_err_lbfgs>>), but on the non-smooth Gipps objective it falls to <<opt_rg_lbfgs>>, where NGOpt (<<opt_rg_ng>>) and particle swarm (<<opt_rg_pso>>) lead. NGOpt is the most robust across sets but takes <<opt_sec_ng>> s per run against a median of <<opt_sec_median>> s. Differential evolution \cite{storn1997}, a frequent choice in calibration studies, ranks <<opt_ri_de>>, <<opt_rg_de>> and <<opt_rs_de>>, and recovers parameters with a median error of <<opt_err_de>>. The optimizer is thus a source of methodological uncertainty that should be reported, or better, compared.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{Figure_4.pdf}
+\caption{Optimizers on equal budgets. (a) Median excess of the best gap RMSE over the best value found on the instance, real IDM and Gipps problems (<<opt_problems>> problems x <<opt_seeds>> seeds). (b) Data profile: share of those instances solved within $\kappa (n+1)$ evaluations. (c) Average rank over twelve drivers on three problem sets (median over seeds).}
+\label{fig:opt}
+\end{figure}
+
+\subsection{Does the traffic state anticipate critical encounters?}
+
+The package makes response variables as easily as predictors, and its grouped resampling keeps the test honest. Each highD recording was cut into Edie cells of one lane, 60 s and half the section (<<ml_cells>> cells). The predictors describe a cell now: Edie density, flow and speed, the spread of follower speeds, the truck share, lane changes into the lane, the lane's rank, the number of lanes, and whether the cell itself is critical. The response is whether the same lane and section has a follower--leader pair with a constant-speed TTC below 3 s in the next, non-overlapping window (<<ml_rows>> pairs of windows; <<ml_prevalence>> critical). Learners were compared on unseen recordings (grouped five-fold, corrected resampled $t$ intervals \cite{nadeau2003}) and unseen sites (leave one site out); boosting was also tuned inside the training folds. Because critical windows are rare, average precision \cite{saito2015} and the Brier skill score against the prevalence \cite{brier1950} were added as user-defined measures, without changing the package (Fig.~\ref{fig:ml}, Table~\ref{tab:ml}). The traffic state ranks future risk: tuned boosting reaches an AUC of <<ml_auc_rec_tuned>> on unseen recordings and an average precision of <<ml_ap_rec_tuned>>, <<ml_ap_lift>> times the prevalence, while persistence of the current state is almost uninformative (AUC <<ml_auc_rec_pers>>). Probabilistic skill is small, however: the Brier skill score is <<ml_bss_rec_tuned>> on unseen recordings, stays similar two minutes ahead (<<ml_bss_rec_tuned_h3>>), and falls to <<ml_bss_site_tuned>> on unseen sites, where only tuned boosting stays above zero. Untuned boosting is overconfident: its top decile predicts <<ml_gb_top_pred>> where <<ml_gb_top_obs>> is observed. These are descriptive predictions of a surrogate, not a crash model.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{Figure_5.pdf}
+\caption{Predicting a critical TTC in a later window from the traffic state now (highD). (a) AUC for the next 60 s with 95\,\% intervals, unseen recordings and unseen sites. (b) Brier skill score against the horizon; solid: unseen recordings, dashed: unseen sites. (c) Reliability of out-of-fold probabilities (grouped five-fold, next 60 s), ten equal-count bins.}
+\label{fig:ml}
+\end{figure}
+
+\subsection{What does the two-dimensional core add where paths cross?}
+
+Car-following measures assume that the follower and the leader share a path. Where paths cross, merge or weave, the time--time polygon of the original release decides for every candidate pair whether a collision course exists (TTC defined) or whether the vehicles only pass the same place at different times (TAdv and T2 defined) \cite{laureshyn2010,orig}. Applied to <<td_recordings>> LevelX recordings, it shows how much a TTC-only analysis leaves out (Table~\ref{tab:twod}). Among motor-vehicle pairs whose future paths overlap, <<td_ind_share>> at the inD intersections, <<td_round_share>> at the rounD roundabouts and <<td_exid_share>> at the exiD ramps never have a defined TTC; on highD motorways, where such pairs arise from lane changes, the share is <<td_highd_share>>. At the roundabouts <<td_round_tadv>> such pairs pass within 1 s of each other (TAdv below 1 s), against <<td_round_ttc>> pairs with a TTC below 1.5 s. The two-dimensional core thus turns encounters that point-based TTC cannot see into measured ones, which is where crossing and merging conflicts live.
+
+\subsection{Would another analyst rank the sites the same way?}
+
+Safety studies often end in a ranking of sites. A study in the repository asks how much that ranking depends on defensible choices. Its universe crosses seven car-following measures of the original release, two sets of reaction time and braking, and four threshold levels; measures without story parameters are run once, so <<mv_specs>> of the <<mv_full>> combinations remain. The universe was frozen in git before any data run and evaluated on the <<mv_recordings>> highD recordings (Fig.~\ref{fig:mv}). The critical share of a site ranges from 0 to <<mv_share_max>> across specifications. A type II decomposition of the log share over the unbalanced design attributes <<mv_share_indicator>> of its variance to the indicator, <<mv_share_threshold>> to the threshold, <<mv_share_ind_thr>> to their interaction and <<mv_share_site>> to the site; the <<mv_n_zero>> zero values are left out, and replacing them by half the smallest positive share changes the indicator's part to <<mv_share_indicator_half>>. With six sites, the small site share also reflects limited resolution between sites. The ranking is weakly concordant (Kendall's $W = <<mv_w>>$ \cite{kendall1939}; bootstrap over recordings <<mv_w_lo>>--<<mv_w_hi>>), the most critical site stays first in <<mv_top_stays>> of specifications, and <<mv_reversal>> of site pairs reverse \cite{simonsohn2020}.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{Figure_6.pdf}
+\caption{Robustness of a safety ranking (frozen universe on highD). (a) Specification curve: critical share of six sites for each of <<mv_specs>> specifications (dots), their range (bar) and median (tick), with the choices below; <<mv_n_zero>> zero values are drawn at the axis floor. (b) Type II shares of the variance of the log share. (c) Rank of each site across specifications.}
+\label{fig:mv}
+\end{figure}
+
+\section{Impact}
+
+The examples answer questions that usually need several code bases, and they connect: a wave speed that rests on definitions from four textbooks; calibrated parameters that become statements about stability; an optimizer that becomes a measured choice; a predictive claim tested on unseen sites; conflicts that only the two-dimensional core can see; and a ranking whose sensitivity is known before publication. Because each choice is a dimension, each run has a record and each number in a manuscript is a fact, a reviewer can ask for one more dimension instead of a new analysis, and the authors can answer by rerunning a configuration. The registries let other groups contribute models, optimizers and measures as separate packages, and the design is not specific to road traffic: universes, run records, grouped resampling and fair optimizer comparison apply to any trajectory or panel data. The limits are stated in the documentation. All estimands are descriptive and none of the examples validates a safety measure against crashes. The package is in alpha status; its interfaces may still change, and the API snapshot makes every change visible.
+
+\section{Conclusions}
+
+trajflow <<version>> keeps the exact two-dimensional safety core of pyssms and embeds it in a theory-grounded, tested and auditable chain from trajectories to evidence. The examples show that this chain makes robustness checks cheap and, in doing so, changes what can be claimed: about waves, drivers, optimizers, prediction and safety rankings.
+
+\section*{Data availability}
+
+The software, the analysis scripts of this article and their aggregate results are in the repository (C2), archived on Zenodo \cite{zenodo}. NGSIM trajectories are public \cite{ngsim}. The highD, inD, rounD, uniD and exiD data are distributed by their providers under licence for non-commercial research and cannot be redistributed; they can be requested from the providers, and the scripts reproduce every reported aggregate from them. The scripts and run records belong to the code released as version <<version>> (tag v<<version>>).
+
+\section*{CRediT authorship contribution statement}
+
+Seyedsaber Naseralavi: Conceptualization, Methodology, Software, Validation, Formal analysis, Writing -- original draft, Writing -- review \& editing. Akram Mazaheri: Validation, Writing -- review \& editing.
+
+\section*{Declaration of competing interest}
+
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+
+During the preparation of this work the authors used Claude (Anthropic) in order to develop and test code, run the analyses and draft the text. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
+
+\section*{Acknowledgements}
+
+The authors thank the providers of the highD, inD, rounD, uniD, exiD and NGSIM data for making them available for research.
+
+\appendix
+\section{Detailed results tables}
+\label{app:tables}
+Tables~\ref{tab:waves}--\ref{tab:twod} give the numerical results behind the figures and examples of Section~2: wave speeds and fundamental diagrams (Section~2.1), driver-by-driver calibration (2.2), optimizer ranks (2.3), temporal prediction (2.4) and the two-dimensional core on LevelX data (2.5).
+
+% wordcount: off
+\begin{table}[!ht]
+\centering\footnotesize
+% wordcount: on
+\caption{Wave speed (km/h) per NGSIM period (Section 2.1). Kernel range: nine adaptive-smoothing kernels; Newell: bootstrap interval of the median.}
+\label{tab:waves}
+% wordcount: off
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Road & Start & ASM cross-corr. & Kernel range & ASM shear & Newell, median (95\,\% CI) & Episodes \\
+\midrule
+<<tab_wave_speeds>>
+\bottomrule
+\end{tabular}
+\end{table}
+% wordcount: on
+% wordcount: off
+\begin{table}[!ht]
+\centering\footnotesize
+% wordcount: on
+\caption{The eight fundamental diagrams fitted to <<fd_points>> per-lane Edie cells of six NGSIM periods (flow residuals, density-balanced weights).}
+\label{tab:fd}
+% wordcount: off
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Model & Capacity (veh/h/lane) & Critical density (veh/km/lane) & Flow RMSE (veh/h) \\
+\midrule
+<<tab_fd_models>>
+\bottomrule
+\end{tabular}
+\end{table}
+% wordcount: on
+
+% wordcount: off
+\begin{table}[!ht]
+\centering\footnotesize
+% wordcount: on
+\caption{Driver-by-driver calibration on <<cf_drivers>> NGSIM drivers: median (interquartile range) of the gap RMSE, median of the first free parameters, and share of drivers whose calibrated model is string unstable at 8 m/s with bootstrap 95\,\% interval (n.a.: no acceleration form).}
+\label{tab:cf}
+% wordcount: off
+\begin{tabular}{@{}lllp{3.6cm}l@{}}
+\toprule
+Model & Calibration (m) & Validation (m) & Median parameters & Unstable (\%) \\
+\midrule
+<<tab_car_following>>
+\bottomrule
+\end{tabular}
+\end{table}
+% wordcount: on
+% wordcount: off
+\begin{table}[!ht]
+\centering\footnotesize
+% wordcount: on
+\caption{Optimizers with <<opt_budget>> evaluations and <<opt_seeds>> seeds (Section 2.3): average ranks with drivers as blocks on real IDM and Gipps problems and on IDM problems with a known optimum; for the latter, share of runs reaching the optimum within $\tau$, median relative parameter error and median wall-clock time per run.}
+\label{tab:opt}
+% wordcount: off
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Average rank} & \multicolumn{3}{c}{IDM, known optimum} \\
+Optimizer & IDM & Gipps & Known & Solved (\%) & Error (\%) & s/run \\
+\midrule
+<<tab_optimizers>>
+\bottomrule
+\end{tabular}
+\end{table}
+% wordcount: on
+
+% wordcount: off
+\begin{table}[!ht]
+\centering\footnotesize
+% wordcount: on
+\caption{Predicting a critical TTC in the next 60 s (Section 2.4): mean over folds of the AUC, average precision (AP) and binary Brier skill score against the prevalence (BSS).}
+\label{tab:ml}
+% wordcount: off
+\begin{tabular}{@{}p{4.1cm}cccccc@{}}
+\toprule
+& \multicolumn{3}{c}{Unseen recordings} & \multicolumn{3}{c}{Unseen sites} \\
+Learner & AUC & AP & BSS (\%) & AUC & AP & BSS (\%) \\
+\midrule
+<<tab_machine_learning>>
+\bottomrule
+\end{tabular}
+\end{table}
+% wordcount: on
+% wordcount: off
+\begin{table}[!ht]
+\centering\footnotesize
+% wordcount: on
+\caption{The two-dimensional core on LevelX data (Section 2.5): candidate pairs by the time--time polygon (collision course: TTC defined; crossing only: overlapping paths, TAdv defined but no TTC), with counts of short TTC and short TAdv.}
+\label{tab:twod}
+% wordcount: off
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+& & Candidate & Collision & Crossing & Crossing & TTC & TAdv \\
+Data set & Rec. & pairs & course & only & only (\%) & $<$1.5 s & $<$1 s \\
+\midrule
+<<tab_two_d>>
+\bottomrule
+\end{tabular}
+\end{table}
+% wordcount: on
+
+% wordcount: off
+\begin{thebibliography}{99}
+<<bibliography>>
+\end{thebibliography}
+% wordcount: on
+
+\end{document}

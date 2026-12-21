@@ -1,0 +1,201 @@
+{
+ "n_points": 3466,
+ "n_intervals": 176,
+ "models": {
+  "greenshields": {
+   "params": {
+    "vf": 15.764279860462548,
+    "kj": 0.10590816994642528
+   },
+   "rmse": 0.09552725037828597,
+   "objective": 0.00902456540399594,
+   "critical_density": 0.05295408497321264,
+   "critical_density_veh_per_km": 52.95408497321264,
+   "capacity": 0.41739150763621924,
+   "capacity_veh_per_h": 1502.6094274903892,
+   "n": 3466,
+   "n_excluded": 0
+  },
+  "greenberg": {
+   "params": {
+    "vc": 9.028413065065557,
+    "kj": 0.11923681401220397
+   },
+   "rmse": 0.08380499378788459,
+   "objective": 0.0059133635408047365,
+   "critical_density": 0.043864772505872805,
+   "critical_density_veh_per_km": 43.86477250587281,
+   "capacity": 0.3960292851881504,
+   "capacity_veh_per_h": 1425.7054266773414,
+   "n": 3466,
+   "n_excluded": 0
+  },
+  "underwood": {
+   "params": {
+    "vf": 32.34901222864156,
+    "kc": 0.03440074759605013
+   },
+   "rmse": 0.0795782129329242,
+   "objective": 0.004868520561309861,
+   "critical_density": 0.03440074759605013,
+   "critical_density_veh_per_km": 34.40074759605013,
+   "capacity": 0.40938735380866853,
+   "capacity_veh_per_h": 1473.7944737112068,
+   "n": 3466,
+   "n_excluded": 0
+  },
+  "northwestern": {
+   "params": {
+    "vf": 16.529908674922304,
+    "kc": 0.04401584816404478
+   },
+   "rmse": 0.08058341232438597,
+   "objective": 0.00496680379896057,
+   "critical_density": 0.04401584816404478,
+   "critical_density_veh_per_km": 44.01584816404478,
+   "capacity": 0.44129833424902765,
+   "capacity_veh_per_h": 1588.6740032964994,
+   "n": 3466,
+   "n_excluded": 0
+  },
+  "pipes_munjal": {
+   "params": {
+    "vf": 51.04115429855718,
+    "kj": 0.11684442712662681,
+    "n": 0.20000000000000004
+   },
+   "rmse": 0.08613403753422734,
+   "objective": 0.006238416850107461,
+   "critical_density": 0.0469571546773031,
+   "critical_density_veh_per_km": 46.9571546773031,
+   "capacity": 0.39945789621757405,
+   "capacity_veh_per_h": 1438.0484263832666,
+   "n": 3466,
+   "n_excluded": 0
+  },
+  "newell": {
+   "params": {
+    "vf": 21.873921727644152,
+    "kj": 0.12912917217216005,
+    "lam": 0.7870633161625049
+   },
+   "rmse": 0.079667785365951,
+   "objective": 0.0047090983621009335,
+   "critical_density": 0.03816651014883922,
+   "critical_density_veh_per_km": 38.16651014883922,
+   "capacity": 0.405126638018367,
+   "capacity_veh_per_h": 1458.4558968661213,
+   "n": 3466,
+   "n_excluded": 0
+  },
+  "triangular": {
+   "params": {
+    "vf": 16.455984775732393,
+    "w": 4.2892310467234,
+    "kj": 0.13930392400819575
+   },
+   "rmse": 0.07831531215489917,
+   "objective": 0.004231101997293459,
+   "critical_density": 0.028802145077689446,
+   "critical_density_veh_per_km": 28.802145077689445,
+   "capacity": 0.4739676609068932,
+   "capacity_veh_per_h": 1706.2835792648154,
+   "n": 3466,
+   "n_excluded": 0
+  },
+  "van_aerde": {
+   "params": {
+    "vf": 17.44388610323207,
+    "vc": 13.438349498547183,
+    "qc": 0.4417731153478421,
+    "kj": 0.136486916392056
+   },
+   "rmse": 0.07672589300193078,
+   "objective": 0.004128418704748878,
+   "critical_density": 0.03287406056789951,
+   "critical_density_veh_per_km": 32.874060567899505,
+   "capacity": 0.4417731153478421,
+   "capacity_veh_per_h": 1590.3832152522316,
+   "n": 3466,
+   "n_excluded": 0
+  }
+ },
+ "quantiles": {
+  "0.1": {
+   "vf": 12.764875092413899,
+   "w": 3.5926145627887203,
+   "kj": 0.13034146639067487
+  },
+  "0.5": {
+   "vf": 16.12941068039869,
+   "w": 4.550944141577417,
+   "kj": 0.1364019325916713
+  },
+  "0.9": {
+   "vf": 18.977685085817953,
+   "w": 5.327246831984592,
+   "kj": 0.14138760594551666
+  }
+ },
+ "bootstrap_triangular": {
+  "fit": {
+   "model": "triangular",
+   "params": {
+    "vf": 16.455984775732393,
+    "w": 4.2892310467234,
+    "kj": 0.13930392400819575
+   },
+   "target": "flow",
+   "loss": "least_squares",
+   "quantile": null,
+   "rmse": 0.07831531215489917,
+   "objective": 0.004231101997293459,
+   "critical_density": 0.028802145077689446,
+   "critical_density_veh_per_km": 28.802145077689445,
+   "capacity": 0.4739676609068932,
+   "capacity_veh_per_h": 1706.2835792648154,
+   "n": 3466,
+   "n_excluded": 0,
+   "settings": {
+    "weights": "density_bins",
+    "n_bins": 20,
+    "fixed": {},
+    "starts": 8,
+    "seed": 0,
+    "points": "arrays",
+    "optimizer": "scipy least_squares (trf, bounded)"
+   }
+  },
+  "intervals": {
+   "vf": [
+    15.207470320368476,
+    17.633859781155405
+   ],
+   "w": [
+    4.162490959321452,
+    4.555252049801191
+   ],
+   "kj": [
+    0.13520523135190418,
+    0.14190680279750031
+   ],
+   "capacity": [
+    0.466270779899108,
+    0.4837712488637324
+   ],
+   "critical_density": [
+    0.02715283189908165,
+    0.031123280421311843
+   ]
+  },
+  "level": 0.95,
+  "n_boot": 200,
+  "n_failed": 0,
+  "settings": {
+   "resampling": "groups",
+   "n_units": 176,
+   "seed": 0,
+   "interval": "percentile"
+  }
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "machine": {
+  "cpus": 4,
+  "python": "3.10.12",
+  "system": "Linux",
+  "machine": "x86_64"
+ },
+ "read_highd": {
+  "rows": 348750,
+  "s": 0.29764951999823097
+ },
+ "following_pairs": {
+  "rows": 348750,
+  "s": 0.05750996400456643
+ },
+ "edie_grid": {
+  "rows": 348750,
+  "cells": 120,
+  "s": 0.21506837400374934
+ },
+ "polygon_indicators": {
+  "encounters": 100000,
+  "s": 0.4345966019973275
+ },
+ "idm_simulation": {
+  "steps": 288,
+  "s": 0.001240981997398194
+ },
+ "asm_field": {
+  "rows": 1403095,
+  "grid": [
+   220,
+   65
+  ],
+  "s": 4.203692303002754
+ },
+ "peak_rss_mb": 738.8203125
+}

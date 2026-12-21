@@ -1,0 +1,18 @@
+# SoftwareX "Software update" article (Guide for authors: at most 4000 words, counted over the
+# abstract, running text, captions and footnotes; at most six figures).
+# Build: python tools/build_article.py papers/softwarex_update/article.yaml
+name: softwarex-update
+template: manuscript.tex.in
+output: manuscript.tex
+kind: latex
+max_words: 4000
+max_figures: 6
+providers:
+  - swx_update_facts:package_facts
+  - swx_update_facts:original_facts
+  - swx_update_facts:link_facts
+  - analysis_facts:analysis_facts
+options:
+  version: "0.3.0"
+  repository: https://github.com/sabernaseralavi-60/trajflow
+  seed: 20261220

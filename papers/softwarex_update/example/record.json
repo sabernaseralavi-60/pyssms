@@ -1,0 +1,91 @@
+{
+ "info": [
+  "family"
+ ],
+ "labels": [
+  "model",
+  "measure",
+  "optimizer"
+ ],
+ "outcomes": [
+  "rmse_gap",
+  "rmse_speed"
+ ],
+ "record": {
+  "byteorder": "little",
+  "config": {
+   "evaluate": "example:evaluate_spec",
+   "fingerprint": "453ee65fbf232293b4cc941453dbf13ff61801b75cadbd32e72ee660b2876472",
+   "freeze": null,
+   "n_specs": 12,
+   "outcomes": [
+    "rmse_gap",
+    "rmse_speed"
+   ],
+   "seeding": "spec_seed(seed, spec id, unit)",
+   "subset": false,
+   "universe": {
+    "description": "",
+    "dimensions": [
+     {
+      "description": "",
+      "name": "model",
+      "options": {
+       "gipps": "gipps",
+       "idm": "idm",
+       "ovm": "ovm"
+      },
+      "reference": "Treiber and Kesting 2025, ch. 11"
+     },
+     {
+      "description": "",
+      "name": "measure",
+      "options": {
+       "gap": "gap",
+       "speed": "speed"
+      },
+      "reference": "Punzo and Montanino 2016"
+     },
+     {
+      "description": "",
+      "name": "optimizer",
+      "options": {
+       "differential-evolution": "differential-evolution",
+       "nelder-mead": "nelder-mead"
+      },
+      "reference": ""
+     }
+    ],
+    "exclude": [],
+    "name": "swx-update-calibration"
+   }
+  },
+  "created_utc": "2026-12-20T21:07:19+00:00",
+  "data": {
+   "units": [
+    "d1",
+    "d2",
+    "d3",
+    "d4",
+    "d5",
+    "d6",
+    "d7",
+    "d8"
+   ]
+  },
+  "implementation": "CPython",
+  "machine": "x86_64",
+  "note": "SoftwareX update, illustrative example",
+  "packages": {
+   "matplotlib": "3.10.9",
+   "numpy": "2.2.6",
+   "pyyaml": "6.0.5",
+   "scipy": "1.15.3"
+  },
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "python": "3.10.12",
+  "record_version": 1,
+  "seed": 20261220,
+  "trajflow": "0.2.0"
+ }
+}

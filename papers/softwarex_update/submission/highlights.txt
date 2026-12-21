@@ -1,0 +1,5 @@
+- trajflow carries trajectory studies from raw data to auditable evidence
+- Wave speed: speed field and Newell shifts agree; a fitted FD is 4 km/h slower
+- Drivers explain 80% of validation error; the model choice almost none
+- Optimizer rankings change with the calibration problem on equal budgets
+- 2-D polygon finds TTC-free crossing conflicts in 33-82% of pairs

@@ -1,0 +1,234 @@
+{
+ "info": [
+  "dataset",
+  "family"
+ ],
+ "labels": [
+  "indicator",
+  "params",
+  "threshold"
+ ],
+ "outcomes": [
+  "share",
+  "events_per_veh_h",
+  "tet_s_per_veh_h"
+ ],
+ "record": {
+  "aggregated": {
+   "by": "site",
+   "how": "mean"
+  },
+  "byteorder": "little",
+  "config": {
+   "evaluate": "p1_highd:evaluate",
+   "fingerprint": "ccfd6444ca3884ec958905be6c123cf1442949c5539a2d6be544c2808d84e2cb",
+   "freeze": {
+    "changes": [],
+    "fingerprint": "ccfd6444ca3884ec958905be6c123cf1442949c5539a2d6be544c2808d84e2cb",
+    "frozen_fingerprint": "ccfd6444ca3884ec958905be6c123cf1442949c5539a2d6be544c2808d84e2cb",
+    "post_hoc": false
+   },
+   "n_specs": 44,
+   "outcomes": [
+    "share",
+    "events_per_veh_h",
+    "tet_s_per_veh_h"
+   ],
+   "seeding": null,
+   "subset": false,
+   "universe": {
+    "description": "P1 first frozen universe: 1-D car-following measures on the 60 highD recordings (6 sites, one freeway family). Fixed: provider's leader (D6), no smoothing (D5), 1-s sampling; horizon (D4) has no effect for thresholds <= 3 s. Aggregations (D7) are outcomes. Estimands E2-E4 per outcome over sites; bootstrap over recordings within site.",
+    "dimensions": [
+     {
+      "description": "Car-following measure (trajflow.ssm1d) and its story",
+      "name": "indicator",
+      "options": {
+       "drac": {
+        "critical": "above",
+        "kind": "decel",
+        "measure": "drac",
+        "story": "constant speeds"
+       },
+       "mdrac": {
+        "critical": "above",
+        "kind": "decel",
+        "measure": "mdrac",
+        "story": "constant speeds, follower reaction"
+       },
+       "mpsd": {
+        "critical": "below",
+        "kind": "psd",
+        "measure": "mpsd",
+        "story": "leader stopped, follower reaction"
+       },
+       "psd": {
+        "critical": "below",
+        "kind": "psd",
+        "measure": "psd",
+        "story": "leader stopped"
+       },
+       "ttc1": {
+        "critical": "below",
+        "kind": "time",
+        "measure": "ttc1",
+        "story": "constant speeds"
+       },
+       "ttc2": {
+        "critical": "below",
+        "kind": "time",
+        "measure": "ttc2",
+        "story": "constant accelerations"
+       },
+       "ttcd": {
+        "critical": "below",
+        "kind": "time",
+        "measure": "ttcd",
+        "story": "braking leader"
+       }
+      },
+      "reference": "P1 D1/D2 (1-D measures, following pairs only); Naseralavi et al. 2025, doi:10.3390/futuretransp5030086"
+     },
+     {
+      "description": "Reaction time (s) and braking (m/s^2) of the story",
+      "name": "params",
+      "options": {
+       "p1": {
+        "dec_f": 6.0,
+        "dec_l": 6.0,
+        "reaction": 1.0
+       },
+       "p2": {
+        "dec_f": 4.0,
+        "dec_l": 4.0,
+        "reaction": 1.5
+       }
+      },
+      "reference": "P1 D2: (reaction, deceleration) in {(1.0, 6), (1.5, 4)}"
+     },
+     {
+      "description": "Critical threshold level per kind of measure",
+      "name": "threshold",
+      "options": {
+       "L1": {
+        "decel": 2.5,
+        "psd": 1.5,
+        "time": 3.0
+       },
+       "L2": {
+        "decel": 3.35,
+        "psd": 1.25,
+        "time": 2.0
+       },
+       "L3": {
+        "decel": 4.0,
+        "psd": 1.0,
+        "time": 1.5
+       },
+       "L4": {
+        "decel": 5.0,
+        "psd": 0.75,
+        "time": 1.0
+       }
+      },
+      "reference": "P1 D3: TTC 1.0/1.5/2.0/3.0 s; DRAC 3.35 m/s^2 and neighbours; PSD < 1 (cannot stop in time) and neighbours"
+     }
+    ],
+    "exclude": [
+     {
+      "indicator": [
+       "ttc1",
+       "ttc2",
+       "drac"
+      ],
+      "params": [
+       "p2"
+      ]
+     }
+    ],
+    "name": "p1-highd-ssm1d"
+   }
+  },
+  "created_utc": "2026-12-21T07:29:40+00:00",
+  "data": {
+   "dataset": "highD-dataset-v1.0",
+   "exposure": "recordingMeta totalDrivenTime",
+   "input": "runs_local/ssm1d/highD (version 1)",
+   "units": [
+    "highD-01",
+    "highD-02",
+    "highD-03",
+    "highD-04",
+    "highD-05",
+    "highD-06",
+    "highD-07",
+    "highD-08",
+    "highD-09",
+    "highD-10",
+    "highD-11",
+    "highD-12",
+    "highD-13",
+    "highD-14",
+    "highD-15",
+    "highD-16",
+    "highD-17",
+    "highD-18",
+    "highD-19",
+    "highD-20",
+    "highD-21",
+    "highD-22",
+    "highD-23",
+    "highD-24",
+    "highD-25",
+    "highD-26",
+    "highD-27",
+    "highD-28",
+    "highD-29",
+    "highD-30",
+    "highD-31",
+    "highD-32",
+    "highD-33",
+    "highD-34",
+    "highD-35",
+    "highD-36",
+    "highD-37",
+    "highD-38",
+    "highD-39",
+    "highD-40",
+    "highD-41",
+    "highD-42",
+    "highD-43",
+    "highD-44",
+    "highD-45",
+    "highD-46",
+    "highD-47",
+    "highD-48",
+    "highD-49",
+    "highD-50",
+    "highD-51",
+    "highD-52",
+    "highD-53",
+    "highD-54",
+    "highD-55",
+    "highD-56",
+    "highD-57",
+    "highD-58",
+    "highD-59",
+    "highD-60"
+   ]
+  },
+  "implementation": "CPython",
+  "machine": "x86_64",
+  "note": "p1-highd-ssm1d",
+  "packages": {
+   "matplotlib": "3.10.9",
+   "numpy": "2.2.6",
+   "pyyaml": "6.0.5",
+   "scipy": "1.15.3"
+  },
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "python": "3.10.12",
+  "record_version": 1,
+  "seed": null,
+  "trajflow": "0.3.0"
+ }
+}

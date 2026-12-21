@@ -514,3 +514,6 @@ def test_tuner_with_optim_backend():
     assert t2.fit_task(task).n_candidates_ == 5
     with pytest.raises(ValueError, match="search"):
         Tuner(Ridge(), space, GroupCV("vehicle", 3), search="nope").fit_task(task)
+    # a SearchSpace with "random" is the optim random search (budget and trace kept)
+    t3 = Tuner(Ridge(), space, GroupCV("vehicle", 3), search="random", n_iter=7, seed=2)
+    assert t3.fit_task(task).optimization_.runs[0].n_evals == 7

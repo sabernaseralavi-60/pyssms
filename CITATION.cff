@@ -1,14 +1,14 @@
 cff-version: 1.2.0
 message: "If you use trajflow (formerly pyssms), please cite it as below."
 title: "trajflow: trajectory-based traffic analysis, from surrogate safety indicators on a time-time conflict polygon to traffic flow and driver behaviour"
-version: 0.2.0
-date-released: 2026-12-20
+version: 0.3.0
+date-released: 2026-12-21
 license: BSD-3-Clause
 doi: 10.5281/zenodo.25460790
 identifiers:
   - type: doi
     value: 10.5281/zenodo.25460790
-    description: "Version 0.2.0 (trajflow)"
+    description: "Version 0.3.0 (trajflow)"
   - type: doi
     value: 10.5281/zenodo.24050396
     description: "All versions (concept DOI)"
@@ -18,7 +18,7 @@ identifiers:
 repository-code: "https://github.com/sabernaseralavi-60/trajflow"
 authors:
   - family-names: Naseralavi
-    given-names: Seyed Saber
+    given-names: Seyedsaber
     orcid: "https://orcid.org/0000-0002-5392-910X"
     affiliation: "Department of Civil Engineering, Shahid Bahonar University of Kerman, Kerman, Iran"
   - family-names: Mazaheri
@@ -43,7 +43,7 @@ preferred-citation:
   title: "pyssms: one Python package for two-dimensional time-to-collision indicators and car-following surrogate safety measures"
   authors:
     - family-names: Naseralavi
-      given-names: Seyed Saber
+      given-names: Seyedsaber
       orcid: "https://orcid.org/0000-0002-5392-910X"
     - family-names: Mazaheri
       given-names: Akram

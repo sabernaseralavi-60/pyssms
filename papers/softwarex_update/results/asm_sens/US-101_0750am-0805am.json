@@ -1,0 +1,236 @@
+{
+ "rows": [
+  {
+   "spec": "fc673e2d2017",
+   "unit": "US-101/0750am-0805am",
+   "sigma_m": "15.0",
+   "tau_s": "2.5",
+   "estimator": "cross_correlation",
+   "wave_kmh": -10.973697609713332,
+   "wave_kmh_reason": ""
+  },
+  {
+   "spec": "99ea743cfd48",
+   "unit": "US-101/0750am-0805am",
+   "sigma_m": "15.0",
+   "tau_s": "2.5",
+   "estimator": "shear",
+   "wave_kmh": -21.595680863827244,
+   "wave_kmh_reason": ""
+  },
+  {
+   "spec": "f2346269b3c7",
+   "unit": "US-101/0750am-0805am",
+   "sigma_m": "15.0",
+   "tau_s": "5.0",
+   "estimator": "cross_correlation",
+   "wave_kmh": -9.040189082446576,
+   "wave_kmh_reason": ""
+  },
+  {
+   "spec": "52b6ad0446fd",
+   "unit": "US-101/0750am-0805am",
+   "sigma_m": "15.0",
+   "tau_s": "5.0",
+   "estimator": "shear",
+   "wave_kmh": -21.844660194174754,
+   "wave_kmh_reason": ""
+  },
+  {
+   "spec": "99372d2b5bc4",
+   "unit": "US-101/0750am-0805am",
+   "sigma_m": "15.0",
+   "tau_s": "10.0",
+   "estimator": "cross_correlation",
+   "wave_kmh": -8.962922944505689,
+   "wave_kmh_reason": ""
+  },
+  {
+   "spec": "c9ced5898aa7",
+   "unit": "US-101/0750am-0805am",
+   "sigma_m": "15.0",
+   "tau_s": "10.0",
+   "estimator": "shear",
+   "wave_kmh": -21.99144777031154,
+   "wave_kmh_reason": ""
+  },
+  {
+   "spec": "385f2d3b0d09",
+   "unit": "US-101/0750am-0805am",
+   "sigma_m": "30.0",
+   "tau_s": "2.5",
+   "estimator": "cross_correlation",
+   "wave_kmh": -11.236076826480087,
+   "wave_kmh_reason": ""
+  },
+  {
+   "spec": "c1050a802473",
+   "unit": "US-101/0750am-0805am",
+   "sigma_m": "30.0",
+   "tau_s": "2.5",
+   "estimator": "shear",
+   "wave_kmh": -21.595680863827244,
+   "wave_kmh_reason": ""
+  },
+  {
+   "spec": "1dde5158d651",
+   "unit": "US-101/0750am-0805am",
+   "sigma_m": "30.0",
+   "tau_s": "5.0",
+   "estimator": "cross_correlation",
+   "wave_kmh": -11.126813695830531,
+   "wave_kmh_reason": ""
+  },
+  {
+   "spec": "0ffb4bfac233",
+   "unit": "US-101/0750am-0805am",
+   "sigma_m": "30.0",
+   "tau_s": "5.0",
+   "estimator": "shear",
+   "wave_kmh": -21.595680863827244,
+   "wave_kmh_reason": ""
+  },
+  {
+   "spec": "ebc4f2110d6a",
+   "unit": "US-101/0750am-0805am",
+   "sigma_m": "30.0",
+   "tau_s": "10.0",
+   "estimator": "cross_correlation",
+   "wave_kmh": -9.053719895250945,
+   "wave_kmh_reason": ""
+  },
+  {
+   "spec": "e1e4f7b22a7e",
+   "unit": "US-101/0750am-0805am",
+   "sigma_m": "30.0",
+   "tau_s": "10.0",
+   "estimator": "shear",
+   "wave_kmh": -21.844660194174768,
+   "wave_kmh_reason": ""
+  },
+  {
+   "spec": "cb34d4af6628",
+   "unit": "US-101/0750am-0805am",
+   "sigma_m": "60.0",
+   "tau_s": "2.5",
+   "estimator": "cross_correlation",
+   "wave_kmh": -13.152371798119386,
+   "wave_kmh_reason": ""
+  },
+  {
+   "spec": "dc629168cd7c",
+   "unit": "US-101/0750am-0805am",
+   "sigma_m": "60.0",
+   "tau_s": "2.5",
+   "estimator": "shear",
+   "wave_kmh": -20.809248554913303,
+   "wave_kmh_reason": ""
+  },
+  {
+   "spec": "56e5b4aa08f8",
+   "unit": "US-101/0750am-0805am",
+   "sigma_m": "60.0",
+   "tau_s": "5.0",
+   "estimator": "cross_correlation",
+   "wave_kmh": -12.923515508125563,
+   "wave_kmh_reason": ""
+  },
+  {
+   "spec": "b5d3402d2175",
+   "unit": "US-101/0750am-0805am",
+   "sigma_m": "60.0",
+   "tau_s": "5.0",
+   "estimator": "shear",
+   "wave_kmh": -20.991253644314877,
+   "wave_kmh_reason": ""
+  },
+  {
+   "spec": "880a9059dd9a",
+   "unit": "US-101/0750am-0805am",
+   "sigma_m": "60.0",
+   "tau_s": "10.0",
+   "estimator": "cross_correlation",
+   "wave_kmh": -11.895712188912485,
+   "wave_kmh_reason": ""
+  },
+  {
+   "spec": "faebcdf82b5a",
+   "unit": "US-101/0750am-0805am",
+   "sigma_m": "60.0",
+   "tau_s": "10.0",
+   "estimator": "shear",
+   "wave_kmh": -21.264028352037815,
+   "wave_kmh_reason": ""
+  }
+ ],
+ "record": {
+  "record_version": 1,
+  "created_utc": "2026-12-21T06:27:18+00:00",
+  "trajflow": "0.2.0",
+  "python": "3.10.12",
+  "implementation": "CPython",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "machine": "x86_64",
+  "byteorder": "little",
+  "packages": {
+   "numpy": "2.2.6",
+   "pyyaml": "6.0.5",
+   "scipy": "1.15.3",
+   "matplotlib": "3.10.9"
+  },
+  "seed": null,
+  "config": {
+   "universe": {
+    "name": "asm-sensitivity",
+    "description": "",
+    "dimensions": [
+     {
+      "name": "sigma_m",
+      "options": {
+       "15.0": 15.0,
+       "30.0": 30.0,
+       "60.0": 60.0
+      },
+      "description": "spatial kernel width",
+      "reference": ""
+     },
+     {
+      "name": "tau_s",
+      "options": {
+       "2.5": 2.5,
+       "5.0": 5.0,
+       "10.0": 10.0
+      },
+      "description": "temporal kernel width",
+      "reference": ""
+     },
+     {
+      "name": "estimator",
+      "options": {
+       "cross_correlation": "cross_correlation",
+       "shear": "shear"
+      },
+      "description": "wave-speed estimator",
+      "reference": ""
+     }
+    ],
+    "exclude": []
+   },
+   "fingerprint": "6908462403679c67b5c6abe751c3defccaad536c9981ef97a1c4f136c0150172",
+   "evaluate": "__main__:evaluate",
+   "outcomes": [
+    "wave_kmh"
+   ],
+   "n_specs": 18,
+   "subset": false,
+   "freeze": null,
+   "seeding": null
+  },
+  "data": {
+   "units": [
+    "US-101/0750am-0805am"
+   ]
+  },
+  "note": ""
+ }
+}

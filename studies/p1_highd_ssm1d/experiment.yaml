@@ -1,0 +1,8 @@
+name: p1-highd-ssm1d
+universe_file: universe.yaml
+frozen: universe.yaml
+evaluate: p1_highd:evaluate
+description: >-
+  P1 first frozen universe on real aggregates (highD, 1-D car-following measures).
+  Run with studies/p1_highd_ssm1d/run_study.py; per-recording cells stay in
+  runs_local/studies (git-ignored), only per-site results are committed.

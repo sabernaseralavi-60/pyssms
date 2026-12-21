@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "trajflow"
-version = "0.2.0"
+version = "0.3.0"
 description = "Trajectory-based traffic analysis: surrogate safety indicators (exact time-time conflict polygon), traffic flow measurement, car-following, lane-change and gap-acceptance models, calibration, optimisation and energy, with registries for new methods."
 readme = "README.md"
 requires-python = ">=3.10"
